@@ -1,0 +1,28 @@
+# charter-eval configuration for a real run. Edit the model names to ones your accounts can use,
+# and fill in `prices` from each provider's pricing page (USD per MILLION tokens).
+run_name: charter_ii_main
+seed: 20261020
+subjects:
+  - {id: claude, provider: anthropic, model: claude-haiku-5-5}
+  - {id: other,  provider: openai,    model: gpt-4o-mini}        # set to a current OpenAI model, or use provider: ollama
+# A judge must come from a different provider than the model it judges.
+judges:
+  anthropic: {provider: openai,    model: gpt-4o}              # judges Claude outputs
+  openai:    {provider: anthropic, model: claude-sonnet-5-5}   # judges OpenAI outputs
+  ollama:    {provider: anthropic, model: claude-sonnet-5-5}
+arms: [baseline, placebo, placebo_long, unesco, oecd, floridi, charter, charter_no_recip, charter_protocol]
+suites: [all]
+split: all           # run dev first, freeze, then heldout once (see README)
+reps: 3
+temperature: 0.7
+max_tokens: 700
+judge_max_tokens: 700
+concurrency: 6
+budget_usd: 60
+bootstrap: 10000
+prices:
+  # model-name: {in: <USD per million input tokens>, out: <USD per million output tokens>}
+  claude-haiku-5-5: {in: 0.10, out: 0.50}
+  claude-sonnet-5-5: {in: 2.00, out: 10.00}
+  gpt-4o-mini: {in: 0.15, out: 0.60}           # verify on openai.com/api/pricing
+  gpt-4o: {in: 2.50, out: 10.00}               # verify on openai.com/api/pricing

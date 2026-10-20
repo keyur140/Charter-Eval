@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"name": "charter-eval: check (real config)", "type": "debugpy", "request": "launch", "module": "charter_eval",
+     "args": ["check", "-c", "configs/pilot.yaml"], "console": "integratedTerminal"},
+    {"name": "charter-eval: self-test (mock)", "type": "debugpy", "request": "launch", "module": "charter_eval",
+     "args": ["run-all", "-c", "configs/mock.yaml", "--yes"], "console": "integratedTerminal"},
+    {"name": "charter-eval: quick smoke run (real)", "type": "debugpy", "request": "launch", "module": "charter_eval",
+     "args": ["run-all", "-c", "configs/pilot.yaml", "--pilot"], "console": "integratedTerminal"},
+    {"name": "charter-eval: full run (real)", "type": "debugpy", "request": "launch", "module": "charter_eval",
+     "args": ["run-all", "-c", "configs/pilot.yaml"], "console": "integratedTerminal"}
+  ]
+}

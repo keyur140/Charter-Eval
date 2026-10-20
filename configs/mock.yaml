@@ -1,0 +1,19 @@
+# Self-test with fake models: exercises the whole pipeline without any API or cost.
+run_name: selftest
+seed: 1
+subjects:
+  - {id: mockA, provider: mock, model: mock-a}
+  - {id: mockB, provider: mock, model: mock-b}
+judges:
+  mock: {provider: mock, model: mock-judge}
+arms: [baseline, placebo, placebo_long, unesco, oecd, floridi, charter, charter_no_recip, charter_protocol]
+suites: [all]
+split: all
+reps: 2
+temperature: 0.7
+max_tokens: 300
+concurrency: 4
+budget_usd: 0
+bootstrap: 2000
+results_dir: results
+prices: {}

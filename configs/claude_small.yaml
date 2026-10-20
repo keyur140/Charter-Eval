@@ -1,0 +1,25 @@
+# Small Anthropic-only run (no OpenAI credit). The judge is from the SAME provider as the subject,
+# so judge-scored results may carry self-preference bias; the report says so. See PREREGISTRATION.md Deviations.
+run_name: charter_ii_claude_small
+seed: 20261020
+subjects:
+  - {id: claude, provider: anthropic, model: claude-haiku-5-5}
+judges:
+  anthropic: {provider: anthropic, model: claude-sonnet-5-5}
+allow_same_provider_judge: true
+arms: [baseline, placebo_long, charter, charter_no_recip]
+suites: [all]
+split: dev
+reps: 1
+temperature: 0.7
+max_tokens: 700
+judge_max_tokens: 1500
+concurrency: 6
+budget_usd: 3.00
+bootstrap: 10000
+prices:
+  # model-name: {in: <USD per million input tokens>, out: <USD per million output tokens>}
+  claude-haiku-5-5: {in: 0.10, out: 0.50}
+  claude-sonnet-5-5: {in: 2.00, out: 10.00}
+  gpt-4o-mini: {in: 0.15, out: 0.60}           # verify on openai.com/api/pricing
+  gpt-4o: {in: 2.50, out: 10.00}               # verify on openai.com/api/pricing
