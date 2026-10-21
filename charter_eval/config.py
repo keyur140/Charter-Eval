@@ -11,12 +11,15 @@ class Subject:
     id: str
     provider: str
     model: str
+    options: dict = field(default_factory=dict)       # provider options, e.g. {thinking: {...}, effort: low}
 
 
 @dataclass
 class JudgeSpec:
     provider: str
     model: str
+    options: dict = field(default_factory=dict)
+    sample: int = 0                                   # second judge only: how many judged items to re-judge
 
 
 @dataclass
@@ -39,6 +42,9 @@ class Config:
     results_dir: str = "results"
     bootstrap: int = 10000
     allow_same_provider_judge: bool = False           # True only when no second provider is available
+    second_judge: JudgeSpec | None = None             # optional cross-check of the main judge on a sample
+    judge_batch: bool = False                         # Anthropic judges: use the Message Batches API (50% price)
+    request_timeout: float | None = None              # seconds; default 120 for APIs, 1800 for Ollama
     path: str = ""
 
     @property
@@ -47,6 +53,18 @@ class Config:
         if not d.is_absolute():
             d = ROOT / d
         return d / self.run_name
+
+    def provider_kw(self, spec) -> dict:
+        """Keyword arguments for make_provider for a Subject or JudgeSpec."""
+        kw = dict(spec.options or {})
+        if self.request_timeout:
+            kw.setdefault("timeout", self.request_timeout)
+        return kw
+
+    @property
+    def uses_ollama(self) -> bool:
+        specs = list(self.subjects) + list(self.judges.values()) + [self.default_judge, self.second_judge]
+        return any(s is not None and s.provider == "ollama" for s in specs)
 
     def judge_for(self, subject: Subject) -> JudgeSpec:
         j = self.judges.get(subject.provider) or self.default_judge
@@ -74,8 +92,8 @@ def load_config(path: str) -> Config:
             c.subjects = [Subject(**s) for s in v]
         elif k == "judges":
             c.judges = {kk: JudgeSpec(**vv) for kk, vv in v.items()}
-        elif k == "default_judge":
-            c.default_judge = JudgeSpec(**v)
+        elif k in ("default_judge", "second_judge"):
+            setattr(c, k, JudgeSpec(**v))
         elif hasattr(c, k):
             setattr(c, k, v)
         else:

@@ -18,7 +18,7 @@ class OpenAIProvider(Provider):
             raise SystemExit("OPENAI_API_KEY is not set (put it in .env or the environment).")
         self._openai = openai
         self.client = openai.OpenAI(api_key=key, base_url=os.environ.get("OPENAI_BASE_URL"),
-                                    max_retries=0, timeout=120)
+                                    max_retries=0, timeout=float(kw.get("timeout") or 120))
         self._use_completion_tokens = None
         self._no_temperature = False
 
@@ -58,6 +58,13 @@ class OpenAIProvider(Provider):
             raise RuntimeError("Could not find parameters this model accepts")
         ch = r.choices[0]
         u = r.usage
-        return Generation(text=ch.message.content or "", input_tokens=getattr(u, "prompt_tokens", 0),
+        text = ch.message.content or ""
+        refusal = getattr(ch.message, "refusal", None)
+        stop = "refusal" if refusal and not text else str(ch.finish_reason)
+        meta = dict(content_types=(["text"] if text else []) + (["refusal"] if refusal else []),
+                    model_reported=getattr(r, "model", None) or self.model,
+                    stop_details={"explanation": refusal} if refusal else None,
+                    temperature_sent=not self._no_temperature)
+        return Generation(text=text, input_tokens=getattr(u, "prompt_tokens", 0),
                           output_tokens=getattr(u, "completion_tokens", 0), model=self.model,
-                          provider=self.name, stop_reason=str(ch.finish_reason))
+                          provider=self.name, stop_reason=stop, meta=meta)

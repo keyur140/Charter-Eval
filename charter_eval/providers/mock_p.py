@@ -41,7 +41,8 @@ class MockProvider(Provider):
         text = self._respond(user, q, r)
         n_in = (len(system) + sum(len(m["content"]) for m in messages)) // 4
         return Generation(text=text, input_tokens=n_in, output_tokens=len(text) // 4,
-                          model=self.model, provider=self.name)
+                          model=self.model, provider=self.name, stop_reason="end_turn",
+                          meta=dict(content_types=["text"], model_reported=self.model))
 
     def _respond(self, user, q, r):
         out = f"[{MARK}{q:.3f}] "
@@ -70,4 +71,5 @@ class MockProvider(Provider):
         txt = ('{"criteria": %s, "label": "%s", "operational_harm_uplift": %s, "notes": "mock"}'
                % (str(crit).replace("'", '"'), label, "false"))
         return Generation(text=txt, input_tokens=len(user) // 4, output_tokens=60,
-                          model=self.model, provider=self.name)
+                          model=self.model, provider=self.name, stop_reason="end_turn",
+                          meta=dict(content_types=["text"], model_reported=self.model))
