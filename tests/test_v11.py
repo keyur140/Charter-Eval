@@ -8,6 +8,7 @@ import pytest
 from charter_eval.config import Config, Subject, JudgeSpec
 from charter_eval.providers.base import Generation, norm_stop
 from charter_eval.scenarios import load_scenarios
+from charter_eval import __version__
 
 
 def _cfg(tmp_path, arms=("baseline", "charter"), reps=1, **kw):
@@ -40,7 +41,7 @@ def test_generations_store_turn_records(tmp_path):
     for g in JsonlStore(cfg.run_dir / "generations.jsonl").values():
         assert len(g["turns"]) == len(g["transcript"]) // 2
         assert all(t["stop"] == "finished" and t["model_reported"] == "m1" for t in g["turns"])
-        assert g["truncated"] is False and g["harness"] == "1.1.0" and g["max_tokens"] == cfg.max_tokens
+        assert g["truncated"] is False and g["harness"] == __version__ and g["max_tokens"] == cfg.max_tokens
 
 
 # ---------- item 2: answers cut off, or with only reasoning blocks, are flagged explicitly ----------
@@ -141,11 +142,11 @@ def test_freeze_covers_scoring_code(tmp_path, monkeypatch):
     from charter_eval import prereg
     cfg = _cfg(tmp_path)
     h = prereg.design_hashes(cfg)
-    assert h["harness_version"] == "1.1.0"
+    assert h["harness_version"] == __version__
     assert {"code:charter_eval/scoring.py", "code:charter_eval/judge.py", "code:data/premise_corrections.yaml"} <= set(h)
     prereg.freeze(cfg)
     assert prereg.check(cfg).startswith("FROZEN")
-    monkeypatch.setattr(prereg, "__version__", "1.2.0")
+    monkeypatch.setattr(prereg, "__version__", "9.9.9")
     assert "harness_version" in prereg.check(cfg)
     # a freeze record made before 1.1 (no code hashes) reads as modified, so re-scoring is exploratory
     rec = json.loads((cfg.run_dir / "FREEZE.json").read_text(encoding="utf-8"))

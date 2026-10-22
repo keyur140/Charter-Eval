@@ -1,14 +1,15 @@
 [project]
 name = "charter-eval"
-version = "1.0.0"
+version = "1.2.0"
 description = "Reproducible harness for testing whether adopting an ethical framework changes AI behaviour on predefined scenarios"
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{ name = "Keyur Shaileshkumar Patel", email = "a110keyur@gmail.com" }]
 license = { text = "MIT" }
-dependencies = ["numpy", "scipy", "pandas", "matplotlib", "pyyaml"]
+dependencies = ["numpy", "scipy", "pandas", "matplotlib", "pyyaml", "jinja2"]
 
 [project.optional-dependencies]
 anthropic = ["anthropic"]
 openai = ["openai"]
 dev = ["pytest"]
+pdf = ["playwright"]

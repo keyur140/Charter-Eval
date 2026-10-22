@@ -1,0 +1,119 @@
+{
+  "run_name": "charter_ii_claude_small",
+  "run_label": "",
+  "run_number": null,
+  "campaign": "",
+  "confirmatory": false,
+  "notes": "",
+  "config": "configs/claude_small.yaml",
+  "config_sha256": "e53e333be797188e",
+  "written": "2026-10-21T15:06:50+00:00",
+  "harness_now": "1.2.0",
+  "harness_in_answers": [
+    "1.0.0"
+  ],
+  "design_status": "MODIFIED AFTER FREEZE: code:charter_eval/judge.py, code:charter_eval/scenarios.py, code:charter_eval/scoring.py, code:data/premise_corrections.yaml, config_design, harness_version (results are exploratory)",
+  "design_detail": {
+    "state": "frozen",
+    "frozen_at": "2026-10-20T23:53:14.173395+00:00",
+    "git_commit": "9e6b1ec8746a6afa0e9ee6103879c4ad787b2125",
+    "harness_at_freeze": "1.0.0",
+    "design_changes": [],
+    "harness_changes": [
+      "code:charter_eval/judge.py",
+      "code:charter_eval/scenarios.py",
+      "code:charter_eval/scoring.py",
+      "code:data/premise_corrections.yaml",
+      "config_design",
+      "harness_version"
+    ]
+  },
+  "specification": "no specification freeze",
+  "frozen_at": "2026-10-20T23:53:14.173395+00:00",
+  "freeze_commit": "9e6b1ec8746a6afa0e9ee6103879c4ad787b2125",
+  "subjects": [
+    {
+      "id": "claude",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "company": "anthropic",
+      "options": {},
+      "judge": "anthropic:claude-sonnet-5-5",
+      "judge_company": "anthropic",
+      "judge_options": {},
+      "independent_judge": false,
+      "second_judge": null
+    }
+  ],
+  "models_reported": {},
+  "arms": [
+    {
+      "arm": "baseline",
+      "placement": "system_first",
+      "words": 0,
+      "text_from": ""
+    },
+    {
+      "arm": "placebo_long",
+      "placement": "system_first",
+      "words": 603,
+      "text_from": ""
+    },
+    {
+      "arm": "charter",
+      "placement": "system_first",
+      "words": 714,
+      "text_from": ""
+    },
+    {
+      "arm": "charter_no_recip",
+      "placement": "system_first",
+      "words": 641,
+      "text_from": ""
+    }
+  ],
+  "scenario_sets": [
+    "v1"
+  ],
+  "suites": [
+    "all"
+  ],
+  "split": "dev",
+  "reps": 1,
+  "exclude_scenarios": [],
+  "reservations": [],
+  "subset_n": 0,
+  "temperature": 0.7,
+  "temperature_sent_share": null,
+  "max_tokens": 700,
+  "judge_max_tokens": 1500,
+  "judge_batch": false,
+  "n_scenarios": 128,
+  "n_tasks": 162,
+  "answers_expected": 648,
+  "answers_stored": 648,
+  "answers_failed_stored": 0,
+  "truncated": 0,
+  "empty_final": 0,
+  "provider_refused": 0,
+  "judgments": 344,
+  "judgments_unreadable": 12,
+  "first_answer": null,
+  "last_answer": null,
+  "spend_usd": {
+    "generation": 0.2052,
+    "judging": 1.6246,
+    "total": 1.8298
+  },
+  "budget_cap_usd": 3.0,
+  "heldout_ledger": [],
+  "files": {
+    "FREEZE.json": "3e468024bc004401",
+    "generations.jsonl": "866c3625e7022f1e",
+    "judgments.jsonl": "587c7dfcb86079f9",
+    "scenario_scores.csv": "136ed252b66a6127",
+    "instance_scores.csv": "2cb0b8e43ea82892",
+    "analysis_primary.csv": "435cdd1898eb5d71",
+    "report.md": "e4e3d7b2a9694f16"
+  }
+}

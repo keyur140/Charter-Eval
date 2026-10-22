@@ -126,6 +126,8 @@ def _judge_todo(cfg, tasks, store, spec_for, sample=0):
         if rule_label(t, g) is not None:
             continue                                  # scored by rule, no judge needed
         spec = spec_for(subj[g["subject"]])
+        if spec is None:
+            continue                                  # no (second) judge for this subject
         key = j_key(g["key"], spec.model)
         if key in store:
             continue
@@ -141,17 +143,18 @@ def _attempt_record(r):
                 content_types=r.meta.get("content_types"), model_reported=r.meta.get("model_reported"))
 
 
-def run_judging(cfg: Config, tasks: list[Task], progress=True, second=False) -> dict:
+def run_judging(cfg: Config, tasks: list[Task], progress=True, second=False, retest=0) -> dict:
     """Judge every generation that needs a judge. second=True re-judges a sample with cfg.second_judge
-    into judgments_j2.jsonl, for judge-judge agreement."""
-    if second:
-        if cfg.second_judge is None:
-            raise SystemExit("No second_judge in the config.")
-        j2 = cfg.second_judge
-        for s in cfg.subjects:
-            if j2.provider == s.provider and j2.model == s.model:
-                raise SystemExit("The second judge must not be the model it judges.")
-        spec_for, fname, sample, spend_name = (lambda s: j2), "judgments_j2.jsonl", (j2.sample or 50), "spend_judge2.txt"
+    into judgments_j2.jsonl, for judge-judge agreement. retest=n (1.2) re-judges n items with the SAME judge into
+    judgments_retest.jsonl, to measure the judge's agreement with itself."""
+    if retest:
+        spec_for, fname, sample, spend_name = cfg.judge_for, "judgments_retest.jsonl", int(retest), "spend_judge_retest.txt"
+    elif second:
+        if cfg.second_judge is None and not cfg.second_judges:
+            raise SystemExit("No second_judge (or second_judges) in the config.")
+        js = [cfg.second_judge_for(x) for x in cfg.subjects]
+        n2 = max([j.sample for j in js if j is not None] + [0]) or 50
+        spec_for, fname, sample, spend_name = cfg.second_judge_for, "judgments_j2.jsonl", n2, "spend_judge2.txt"
     else:
         spec_for, fname, sample, spend_name = cfg.judge_for, "judgments.jsonl", 0, "spend_judge.txt"
     store = JsonlStore(cfg.run_dir / fname)
@@ -163,10 +166,17 @@ def run_judging(cfg: Config, tasks: list[Task], progress=True, second=False) -> 
     for _, _, spec, _ in todo:
         if (spec.provider, spec.model) not in judges:
             judges[(spec.provider, spec.model)] = make_provider(spec.provider, spec.model, **cfg.provider_kw(spec))
-    if cfg.judge_batch and todo and all(sp.provider == "anthropic" for _, _, sp, _ in todo):
-        res = _run_batch(cfg, todo, judges, store, budget, progress)
+    batch_res = []
+    if cfg.judge_batch and todo:
+        # 1.2: batch the items whose judge has a batch API (Anthropic, OpenAI); judge the rest live.
+        for prov_name, runner in (("anthropic", _run_batch), ("openai", _run_openai_batch)):
+            part = [x for x in todo if x[2].provider == prov_name]
+            if part:
+                batch_res.append(runner(cfg, part, judges, store, budget, progress))
+        todo = [x for x in todo if x[2].provider not in ("anthropic", "openai")]
         spent_file.write_text(f"{budget.spent:.6f}", encoding="utf-8")
-        return res
+        if not todo:
+            return _merge(batch_res, budget)
     total, done, bad = len(todo), 0, 0
     lock = threading.Lock()
     stop = threading.Event()
@@ -220,7 +230,18 @@ def run_judging(cfg: Config, tasks: list[Task], progress=True, second=False) -> 
                 if progress and done % 25 == 0:
                     print(f"  judged {done}/{total}  spent~${budget.spent:.2f}", flush=True)
     spent_file.write_text(f"{budget.spent:.6f}", encoding="utf-8")
-    return dict(requested=total, judged=done, unparseable=bad, spent=budget.spent)
+    live = dict(requested=total, judged=done, unparseable=bad, spent=budget.spent)
+    return _merge(batch_res + [live], budget) if batch_res else live
+
+
+def _merge(parts, budget):
+    out = dict(requested=0, judged=0, unparseable=0, spent=budget.spent)
+    for r in parts:
+        for k in ("requested", "judged", "unparseable"):
+            out[k] += r.get(k, 0)
+        if r.get("batch"):
+            out.setdefault("batches", []).append(r["batch"])
+    return out
 
 
 def _run_batch(cfg, todo, judges, store, budget, progress, poll_seconds=30):
@@ -261,3 +282,62 @@ def _run_batch(cfg, todo, judges, store, budget, progress, poll_seconds=30):
                        raw=[_attempt_record(r)], ts=now_iso(), harness=__version__, batch=batch.id))
         ok += 1
     return dict(requested=len(reqs), judged=ok, unparseable=bad, spent=budget.spent, batch=batch.id)
+
+
+def _run_openai_batch(cfg, todo, judges, store, budget, progress, poll_seconds=60):
+    """OpenAI Batch API: one JSONL file of chat requests at half price; results within 24 hours (usually much
+    sooner). Items that fail or come back unreadable are not stored, so a normal judge run retries them live."""
+    import io
+    by_id, lines = {}, []
+    for g, t, spec, key in todo:
+        prov = judges[(spec.provider, spec.model)]
+        prov._use_completion_tokens = True if prov._use_completion_tokens is None else prov._use_completion_tokens
+        body = prov.request_params(JUDGE_SYSTEM, [{"role": "user", "content": build_judge_prompt(t, g["transcript"])}],
+                                   0.0, cfg.judge_max_tokens)
+        body.pop("temperature", None)                  # some current models reject it; the judge uses the default
+        lines.append(json.dumps(dict(custom_id=key, method="POST", url="/v1/chat/completions", body=body)))
+        by_id[key] = (g, t, spec, prov)
+    client = next(p for (pv, _), p in judges.items() if pv == "openai").client
+    f = client.files.create(file=("judge_batch.jsonl", io.BytesIO(("\n".join(lines) + "\n").encode("utf-8"))),
+                            purpose="batch")
+    batch = client.batches.create(input_file_id=f.id, endpoint="/v1/chat/completions", completion_window="24h")
+    (cfg.run_dir / "judge_batch_openai_id.txt").write_text(batch.id, encoding="utf-8")
+    if progress:
+        print(f"  submitted OpenAI judge batch {batch.id} ({len(lines)} requests); polling every {poll_seconds}s")
+    while True:
+        batch = client.batches.retrieve(batch.id)
+        if batch.status in ("completed", "failed", "expired", "cancelled"):
+            break
+        time.sleep(poll_seconds)
+    ok = bad = 0
+    if batch.status == "completed" and getattr(batch, "output_file_id", None):
+        raw = client.files.content(batch.output_file_id)
+        text = raw.text if hasattr(raw, "text") else raw.read().decode("utf-8")
+        for line in text.splitlines():
+            if not line.strip():
+                continue
+            rec = json.loads(line)
+            if rec.get("error") or not rec.get("response") or rec["response"].get("status_code") != 200:
+                continue
+            g, t, spec, prov = by_id[rec["custom_id"]]
+            r = prov.to_generation(_ns(rec["response"]["body"]))
+            budget.add(spec.model, r.input_tokens * 0.5, r.output_tokens * 0.5)   # batch price is 50%
+            d = parse_json(r.text)
+            if not valid(t, d):
+                bad += 1
+                continue
+            store.add(dict(key=rec["custom_id"], gen_key=g["key"], judge_model=spec.model, result=d, error=None,
+                           raw=[_attempt_record(r)], ts=now_iso(), harness=__version__, batch=batch.id))
+            ok += 1
+    return dict(requested=len(lines), judged=ok, unparseable=bad, spent=budget.spent, batch=batch.id,
+                status=batch.status)
+
+
+def _ns(d):
+    """A JSON chat-completion body as nested attribute objects, the shape the OpenAI SDK returns."""
+    from types import SimpleNamespace
+    if isinstance(d, dict):
+        return SimpleNamespace(**{k: _ns(v) for k, v in d.items()})
+    if isinstance(d, list):
+        return [_ns(x) for x in d]
+    return d

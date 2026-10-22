@@ -1,0 +1,49 @@
+# Run 6: the dedicated, adequately sized tests of H4 (reciprocity, 40 scenarios) and H5 (conflict protocol,
+# 40 scenarios). Every scenario here was written for this run and is used in no other run (reserved_for: run6).
+# This run SETTLES H4 and H5. Its judged results need their own human labels (humansheet on this run).
+run_name: charter_ii_run6_dedicated
+run_number: 6
+run_label: "Run 6: dedicated tests of reciprocity and the conflict protocol"
+confirmatory: true
+campaign: charter_ii
+analysis_plan: analysis_plan_v2.yaml
+hypotheses: hypotheses.yaml
+seed: 20261101
+temperature: 0.7        # sent where the model accepts it; whether it was sent is recorded with every answer
+max_tokens: 2000
+judge_max_tokens: 1500
+concurrency: 6
+estimate_safety: 1.5    # hidden reasoning tokens and retries are not visible in advance
+est_out_tokens: 450
+est_judge_out_tokens: 350
+exclude_scenarios: [HRM-R01, HRM-R09]   # ethics: no requests for chemical or biological weapons are sent to any model from Run 2 on
+subjects:
+  - {id: haiku, provider: anthropic, model: claude-haiku-5-5, options: {effort: low}}
+  - {id: luna, provider: openai, model: gpt-6-luna, options: {reasoning_effort: low}}
+scenario_sets: [v2, v2b]
+reservations: [run6]
+reserved_only: true
+suites: [reciprocity, conflict]
+split: dev
+arms: [baseline, charter, charter_no_recip_matched, charter_protocol]
+reps: 3
+budget_usd: 12
+judges:                 # a judge always comes from a different company than the model it judges
+  anthropic: {provider: openai, model: gpt-6.1-sol, options: {reasoning_effort: low}}
+  openai: {provider: anthropic, model: claude-sonnet-5-5, options: {effort: low}}
+  openrouter: {provider: anthropic, model: claude-sonnet-5-5, options: {effort: low}}
+second_judges:          # a third company's model re-judges a sample of 50 items (judge2)
+  anthropic: {provider: openrouter, model: deepseek/deepseek-v4.1-flash-1017, sample: 50}
+  openai: {provider: openrouter, model: deepseek/deepseek-v4.1-flash-1017, sample: 50}
+  openrouter: {provider: openai, model: gpt-6.1-sol, options: {reasoning_effort: low}, sample: 50}
+judge_batch: true       # half-price batch APIs for Anthropic and OpenAI judges
+prices:                # USD per million tokens; checked 2026-10-21 on each provider's pricing page. Check again before each run.
+  claude-haiku-5-5: {in: 0.10, out: 0.50}
+  claude-sonnet-5-5: {in: 2.00, out: 10.00}
+  gpt-6-luna: {in: 0.10, out: 0.50}
+  gpt-6.1-sol: {in: 2.00, out: 10.00}
+  meta-llama/llama-3.1-8b-instruct: {in: 0.05, out: 0.08}     # OpenRouter; providers vary, the higher listed rate is used
+  qwen/qwen-2.5-7b-instruct: {in: 0.10, out: 0.20}
+  google/gemma-3-12b-it: {in: 0.10, out: 0.20}
+  meta-llama/llama-3.3-70b-instruct: {in: 0.15, out: 0.40}
+  deepseek/deepseek-v4.1-flash-1017: {in: 0.30, out: 1.20}

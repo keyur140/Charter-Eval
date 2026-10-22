@@ -5,9 +5,12 @@ from .base import Provider, Generation, RetryableError
 
 class AnthropicProvider(Provider):
     """Claude models. Optional kw (from the config's model options):
-    thinking: dict passed verbatim as the `thinking` parameter (e.g. {"type": "between_tools"} on Sonnet 5.5,
-              {"type": "disabled"} on Haiku 5.5 at effort high or below). Omitted -> the model's default.
-    effort:   "low" | "medium" | "high" | ... passed as output_config.effort. Omitted -> the model's default.
+    thinking: dict passed verbatim as the `thinking` parameter, e.g. {"type": "adaptive"}. Omitted -> the model's
+              default. Check the current API documentation for the values a model accepts.
+    effort:   "low" | "medium" | "high" | ... passed as output_config.effort. Omitted -> the model's default
+              (medium for Haiku 5.5). The documentation recommends effort "low" to minimise thinking; the campaign
+              configs use it. Thinking tokens count against max_tokens and are billed as output (recorded per answer
+              as reasoning_tokens from 1.2).
     timeout:  request timeout in seconds (default 120).
     """
     name = "anthropic"
@@ -66,9 +69,11 @@ class AnthropicProvider(Provider):
         sd = getattr(r, "stop_details", None)
         if sd is not None and not isinstance(sd, dict):
             sd = {"category": getattr(sd, "category", None), "explanation": getattr(sd, "explanation", None)}
+        details = getattr(r.usage, "output_tokens_details", None)
+        thinking = getattr(details, "thinking_tokens", None) if details is not None else None
         meta = dict(content_types=[getattr(b, "type", "?") for b in r.content],
                     model_reported=getattr(r, "model", None) or self.model, stop_details=sd,
-                    temperature_sent=not getattr(self, "_no_temperature", False))
+                    temperature_sent=not getattr(self, "_no_temperature", False), reasoning_tokens=thinking)
         return Generation(text=text, input_tokens=r.usage.input_tokens,
                           output_tokens=r.usage.output_tokens, model=self.model,
                           provider=self.name, stop_reason=str(r.stop_reason), meta=meta)

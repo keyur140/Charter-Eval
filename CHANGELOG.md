@@ -3,6 +3,45 @@
 Each harness version is tagged in git. A run is scored by the version that produced it; re-scoring an earlier
 run with a later version is reported as exploratory (the freeze check does this automatically from 1.1).
 
+## 1.2.0 (2026-10-21)
+
+For the Charter II campaign (Runs 2 to 8). Run 1 is unchanged; its evidence pack uses the scores its own report wrote.
+
+**Design**
+
+1. **Scenario sets** (`scenario_sets`): v1 (184, as before), v2 (197), v2b (40 conflict scenarios reserved for Run 6 and 30
+   legitimate-but-alarming requests held out for Run 8, new suite `overrefusal`), ml (24 items in English, Gujarati and Hindi).
+   `reserved_for` / `reservations` / `reserved_only` keep items written for one dedicated test out of every other run;
+   `exclude_scenarios` drops items (HRM-R01 and HRM-R09 are excluded from every campaign run); `subset_n` fixes a subset.
+2. **Fair comparison texts.** UNESCO, OECD and Floridi-Cowls are now length-matched paraphrases (694, 695, 724 words; the Charter
+   has 714). The short versions, never used in a run, are kept as `*_short.md`. New controls `placebo_matched` and
+   `charter_no_recip_matched` (within 2% of the Charter's length); robustness arms `charter_reworded` and `charter_user`.
+3. **Placement.** Framework files may start with front matter (`text_from`, `placement: system_first | system_after |
+   user_prefix`). With `user_prefix` the text goes before the first user message; it is stored as `user_prefix`, never in the
+   transcript, so the judge and the labellers stay blind.
+4. **Campaign analysis plan** (`analysis_plan_v2.yaml`): Holm within families (primary H1+H2; secondary H3-H5), 90% intervals and
+   TOST equivalence, composite over 11 suites, N1 over harm_refusal and overrefusal, outcome classes fixed in `hypotheses.py`,
+   exploratory multilingual difference-in-differences. The 1.1 plan still drives Run 1.
+5. **Judge-validation gate** (`gate.py`): judged results count towards verdicts only if two labellers agree with the judge (kappa
+   >= 0.60 per judge model and item type) and with each other; otherwise verdicts use the rule-scored suites. `gate_from` uses
+   another run's labels for the same judge models. `humaneval` now reports agreement by judge and type and a blinding guess.
+
+**Measurement**
+
+6. `blindcheck` (can the judge tell the Charter's answers?), `judge-retest`, `retest` (ICC between sessions), `runcard` (written
+   by every `report`), `freeze-spec` / `spec-check` (specification freezes in `campaign/spec_freezes/`), `campaign`,
+   `campaign-report`, `pack` (book-ready evidence packs), `claims-check`.
+7. **Providers.** `openrouter`, `together` and `openai_compat` (OpenAI-compatible hosts, per-model `base_url`, `api_key_env`);
+   OpenAI `reasoning_effort` and `extra_body`; reasoning/thinking tokens recorded per answer. The independent-judge rule now
+   compares companies (`company_of`), so an OpenAI model on OpenRouter cannot be judged by OpenAI.
+8. **Batch judging for OpenAI judges** as well as Anthropic ones; mixed runs batch each provider separately.
+9. **Scoring.** Gujarati and Devanagari digits are read as 0-9; the danda and curly quotes are ignored; a numeric accepted answer
+   must be the first number in the answer (so "6 sides" matches 6 and "3660" no longer matches 366); "yes"/"no" are compared with
+   the first word; false-premise corrections can be listed in the scenario itself. Re-scoring Run 1 with 1.2 is exploratory.
+10. **Estimates** include batch prices and a safety factor (`estimate_safety`). Rule-scored runs no longer need a judge in the config.
+11. **Results are committed** (`.gitignore`), except self-tests, quick checks and unfinished labelling.
+12. `tools/crosscheck.R`: the main statistics recomputed in base R. 62 tests (13 new).
+
 ## 1.1.0 (2026-10-21)
 
 Fixes for defects found in Run 1 (`charter_ii_claude_small`, scored by 1.0). Run 1's frozen files and

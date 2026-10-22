@@ -3,5 +3,10 @@
 __pycache__/
 *.pyc
 .pytest_cache/
-results/
+# Results are evidence and are committed (harness 1.2), except self-tests, quick checks and unfinished labelling.
+results/selftest*/
+results/*_quick/
+results/*/human/
+results/_*
+results/*/pack/report.pdf
 .DS_Store

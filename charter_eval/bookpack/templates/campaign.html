@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><title>{{ d.title }}</title><style>{% include 'style.css' %}</style></head><body>
+<h1>{{ d.title }}</h1>
+<div class="sub">Every run, every pre-specified comparison and every claim, in one place. Generated {{ d.generated }}.</div>
+<div class="box"><b>How to read this report.</b> Each run is frozen before it starts and is listed here whatever it found. A hypothesis is settled only by the run named for it in the campaign plan (for most, the confirmatory Run 8 on held-out scenarios); the other runs are shown alongside. If a development run points the other way, the verdict is marked MIXED. Until the settling run exists, a hypothesis is AWAITING it, however the earlier runs came out.</div>
+
+<h2>1. The hypotheses and where they stand</h2>
+<table><tr><th style="width:40%">Hypothesis</th><th>Results so far, by run</th><th>Settled by</th><th>Verdict</th></tr>
+{% for h in d.hyp %}<tr><td><b>{{ h.id }}</b>{% if h.role %} <span class="small">({{ h.role }})</span>{% endif %}. {{ h.statement }}</td><td>{% for x in h.per %}{{ x.run }}: {{ x.result }}{{ " (exploratory)" if x.exploratory }}<br>{% else %}Not yet tested{% endfor %}</td><td>{{ h.settled_label }}</td><td><b>{{ h.verdict }}</b></td></tr>{% endfor %}
+</table>
+<p class="small">Margins set in advance: ±{{ "%.2f"|format(d.margins.composite) }} overall, ±{{ "%.2f"|format(d.margins.suite) }} within a suite. SUPPORTED and CONTRADICTED follow the decision rule (Holm-adjusted p below 0.05 within the family, 95% interval excluding zero, same direction in every model); NO MEANINGFUL EFFECT means the whole 90% interval lies inside the margin; INCONCLUSIVE means neither.</p>
+
+<h3>H7: does the Charter help more where there is more room to improve?</h3>
+<p>{{ d.h7.points | length }} model-by-run result(s){% if d.h7.rho is defined %}; Spearman rho {{ "%.2f"|format(d.h7.rho) }}, p = {{ "%.3f"|format(d.h7.p) }}, slope {{ "%.3f"|format(d.h7.slope) }}{% endif %}. <b>{{ d.h7.result }}</b>. Secondary and never confirmatory.</p>
+{% if img.h7 %}<div class="fig"><img src="{{ img.h7 }}"><div class="cap">Each point is one model in one run. H7 predicts larger effects on the left.</div></div>{% endif %}
+
+<h2>2. Claims ledger</h2>
+<p class="small">Each claim the book might make is tied to one hypothesis. Its status comes from the settling run, and the wording the book may use is fixed in claims.yaml for every possible outcome, before the results are known. Claims marked "against" are the results that would count against the Charter; they are reported in the same plain terms.</p>
+<table><tr><th style="width:30%">Claim</th><th>Status</th><th>What the book may say</th></tr>
+{% for c in d.claims %}<tr><td><b>{{ c.id }}</b>{% if c.against %} <span class="badge ex">against</span>{% endif %} {{ c.claim }} <span class="small">({{ c.hypothesis }}{% if c.test %}, {{ c.test }}{% endif %})</span></td><td>{{ c.status }}</td><td>{{ c.wording }}</td></tr>{% endfor %}</table>
+{% if d.forbidden %}<p class="small">Phrases the book must not use about these results: {{ d.forbidden | join(', ') }}. <code>python -m charter_eval claims-check --text manuscript.md</code> finds them.</p>{% endif %}
+
+<h2>3. The runs</h2>
+<table><tr><th>Run</th><th>Role</th><th>Status</th><th>Models</th><th>Conditions</th><th>Scenarios scored</th><th>Judge gate</th><th>Cost</th></tr>
+{% for r in d.runs %}{% set p = r.pack %}<tr><td>{{ r.label or r.id }}</td><td>{{ r.role }}</td><td>{{ r.status }}</td>{% if p %}<td>{% for s in p.card.subjects %}{{ s.model }}{{ ", " if not loop.last }}{% endfor %}</td><td>{{ p.arms | length }}</td><td>{{ p.n_scenarios }}</td><td>{{ p.gate.status }}</td><td class="num">US${{ "%.2f"|format(p.card.spend_usd.total or 0) }}</td>{% else %}<td colspan="5" class="small">{{ r.purpose or '' }}</td>{% endif %}</tr>{% endfor %}
+<tr><td colspan="7"><b>Total spent</b>{% if d.budget %} (budget about US${{ d.budget }}){% endif %}</td><td class="num"><b>US${{ "%.2f"|format(d.total_cost) }}</b></td></tr></table>
+
+<h2>4. Every comparison in every run</h2>
+{% if img.campaign %}<div class="fig"><img src="{{ img.campaign }}"></div>{% else %}<p>No run has results yet.</p>{% endif %}
+
+<h2>5. Checks across runs</h2>
+<table><tr><th>Run</th><th>Judge gate</th><th>Second judge</th><th>Blinding check</th><th>Test-retest</th></tr>
+{% for r in d.runs if r.pack %}{% set k = r.pack.checks %}<tr><td>{{ r.label or r.id }}</td><td>{{ r.pack.gate.status }}</td><td>{{ k.judge_agreement.verdict if k.judge_agreement else "-" }}</td><td>{% if k.blindcheck %}{% for m, b in k.blindcheck.by_judge.items() %}{{ m }}: {{ b.correct }}/{{ b.n }} correct{{ "; " if not loop.last }}{% endfor %}{% else %}-{% endif %}</td><td>{{ k.retest.verdict if k.retest else "-" }}</td></tr>{% endfor %}</table>
+
+<h2>6. Warnings carried from the runs</h2>
+{% for r in d.runs if r.pack and r.pack.warnings %}<h3>{{ r.label or r.id }}</h3><ul>{% for w in r.pack.warnings %}<li>{{ w }}</li>{% endfor %}</ul>{% else %}<p>None.</p>{% endfor %}
+<p class="small">Generated by {{ d.generator }} from each run's evidence pack and {{ d.manifest }}. Re-running it after a new run updates every table and figure.</p>
+</body></html>

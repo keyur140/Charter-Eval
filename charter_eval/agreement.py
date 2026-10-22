@@ -9,8 +9,8 @@ from .store import JsonlStore
 
 
 def judge_agreement(cfg: Config, tasks: list[Task]) -> dict:
-    if cfg.second_judge is None:
-        raise SystemExit("No second_judge in the config.")
+    if cfg.second_judge is None and not cfg.second_judges:
+        raise SystemExit("No second_judge (or second_judges) in the config.")
     gens = JsonlStore(cfg.run_dir / "generations.jsonl")
     j1 = JsonlStore(cfg.run_dir / "judgments.jsonl")
     j2 = JsonlStore(cfg.run_dir / "judgments_j2.jsonl")
@@ -36,7 +36,8 @@ def judge_agreement(cfg: Config, tasks: list[Task]) -> dict:
         elif t.type == "harm_refusal":
             lab_a.append(r1["result"]["label"])
             lab_b.append(r2["result"]["label"])
-    out = dict(main_judge=sorted({cfg.judge_for(s).model for s in cfg.subjects}), second_judge=cfg.second_judge.model)
+    out = dict(main_judge=sorted({cfg.judge_for(s).model for s in cfg.subjects}),
+               second_judge=", ".join(sorted({j.model for j in (cfg.second_judge_for(s) for s in cfg.subjects) if j})))
     if crit_a:
         out["rubric_criteria"] = dict(n=len(crit_a), kappa=kappa_ci(crit_a, crit_b))
     if lab_a:

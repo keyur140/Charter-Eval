@@ -1,7 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it."
 title: "charter-eval: a harness for testing whether an ethical framework changes AI behaviour"
-version: 1.0.0
+version: 1.2.0
+date-released: 2026-10-21
 authors:
   - family-names: Patel
     given-names: Keyur Shaileshkumar

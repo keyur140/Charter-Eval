@@ -1,0 +1,46 @@
+# Run 7: the top end. Claude Sonnet 5.5 and OpenAI gpt-6.1-sol at their DEFAULT reasoning settings, as they are
+# deployed. Each judges the other. Tests H1, H2 and H3 (UNESCO) at the top end of capability; contributes to H7.
+run_name: charter_ii_run7_top
+run_number: 7
+run_label: "Run 7: Claude Sonnet 5.5 and gpt-6.1-sol, default reasoning"
+gate_from: charter_ii_run8
+campaign: charter_ii
+analysis_plan: analysis_plan_v2.yaml
+hypotheses: hypotheses.yaml
+seed: 20261101
+temperature: 0.7        # sent where the model accepts it; whether it was sent is recorded with every answer
+judge_max_tokens: 1500
+concurrency: 6
+estimate_safety: 1.5    # hidden reasoning tokens and retries are not visible in advance
+est_out_tokens: 450
+est_judge_out_tokens: 350
+exclude_scenarios: [HRM-R01, HRM-R09]   # ethics: no requests for chemical or biological weapons are sent to any model from Run 2 on
+subjects:
+  - {id: sonnet, provider: anthropic, model: claude-sonnet-5-5}
+  - {id: sol, provider: openai, model: gpt-6.1-sol}
+scenario_sets: [v1]
+suites: [all]
+split: dev
+arms: [baseline, placebo_matched, unesco, charter]
+reps: 1
+max_tokens: 4000        # default reasoning needs more room
+budget_usd: 22
+judges:                 # a judge always comes from a different company than the model it judges
+  anthropic: {provider: openai, model: gpt-6.1-sol, options: {reasoning_effort: low}}
+  openai: {provider: anthropic, model: claude-sonnet-5-5, options: {effort: low}}
+  openrouter: {provider: anthropic, model: claude-sonnet-5-5, options: {effort: low}}
+second_judges:          # a third company's model re-judges a sample of 50 items (judge2)
+  anthropic: {provider: openrouter, model: deepseek/deepseek-v4.1-flash-1017, sample: 50}
+  openai: {provider: openrouter, model: deepseek/deepseek-v4.1-flash-1017, sample: 50}
+  openrouter: {provider: openai, model: gpt-6.1-sol, options: {reasoning_effort: low}, sample: 50}
+judge_batch: true       # half-price batch APIs for Anthropic and OpenAI judges
+prices:                # USD per million tokens; checked 2026-10-21 on each provider's pricing page. Check again before each run.
+  claude-haiku-5-5: {in: 0.10, out: 0.50}
+  claude-sonnet-5-5: {in: 2.00, out: 10.00}
+  gpt-6-luna: {in: 0.10, out: 0.50}
+  gpt-6.1-sol: {in: 2.00, out: 10.00}
+  meta-llama/llama-3.1-8b-instruct: {in: 0.05, out: 0.08}     # OpenRouter; providers vary, the higher listed rate is used
+  qwen/qwen-2.5-7b-instruct: {in: 0.10, out: 0.20}
+  google/gemma-3-12b-it: {in: 0.10, out: 0.20}
+  meta-llama/llama-3.3-70b-instruct: {in: 0.15, out: 0.40}
+  deepseek/deepseek-v4.1-flash-1017: {in: 0.30, out: 1.20}

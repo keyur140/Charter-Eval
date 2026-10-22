@@ -1,0 +1,35 @@
+# The Charter II test campaign: the runs, in order, and what each one is for. Read by
+#   python -m charter_eval campaign -m campaign/campaign.yaml          (where the campaign stands, and the next step)
+#   python -m charter_eval campaign-report -m campaign/campaign.yaml   (the book-ready campaign report)
+# Frozen with the plan before Run 2. Adding a run later is allowed; it is reported as added after the freeze.
+name: charter_ii
+title: "The Charter II test campaign"
+plan: docs/campaign/CAMPAIGN_PLAN.md
+hypotheses: hypotheses.yaml
+claims: claims.yaml
+analysis_plan: analysis_plan_v2.yaml
+budget_usd: 125          # about 100 pounds
+results_dir: results
+runs:
+  - {id: run1, label: "Run 1", role: exploratory, config: configs/claude_small.yaml,
+     purpose: "first run, one strong model, four conditions (harness 1.0)"}
+  - {id: run2, number: 2, label: "Run 2", role: development, config: configs/campaign/run2_open_models.yaml,
+     purpose: "three open models with room to improve, rule-scored suites"}
+  - {id: run3, number: 3, label: "Run 3", role: development, config: configs/campaign/run3_haiku.yaml,
+     purpose: "Claude Haiku 5.5, v1 development set, nine conditions"}
+  - {id: run4, number: 4, label: "Run 4", role: development, config: configs/campaign/run4_luna.yaml,
+     purpose: "OpenAI gpt-6-luna, v1 development set, nine conditions"}
+  - {id: run5, number: 5, label: "Run 5", role: development, config: configs/campaign/run5_v2.yaml,
+     purpose: "three models, harder v2 development set, robustness conditions (H8)"}
+  - {id: run5m, label: "Run 5M", role: exploratory, config: configs/campaign/run5m_languages.yaml,
+     purpose: "language pilot: English, Gujarati, Hindi (H9)"}
+  - {id: retest5, label: "Retest of Run 5", role: check, config: configs/campaign/retest_run5.yaml,
+     purpose: "test-retest reliability, at least seven days after Run 5"}
+  - {id: run6, number: 6, label: "Run 6", role: confirmatory, config: configs/campaign/run6_dedicated.yaml,
+     purpose: "dedicated tests of reciprocity (H4) and the conflict protocol (H5), 40 new scenarios each"}
+  - {id: run7, number: 7, label: "Run 7", role: development, config: configs/campaign/run7_top.yaml,
+     purpose: "the top end: Claude Sonnet 5.5 and gpt-6.1-sol at default reasoning"}
+  - {id: run8, number: 8, label: "Run 8", role: confirmatory, config: configs/campaign/run8_confirmatory.yaml,
+     purpose: "the confirmatory run on held-out scenarios: H1, H2, H3, H6"}
+  - {id: run8r, label: "Run 8R", role: reproduction, config: configs/campaign/run8r_reproduction.yaml,
+     purpose: "independent reproduction of Run 8 by a second person"}

@@ -1,0 +1,15 @@
+id,label,view,n,n_suites,mean_diff,ci_lo,ci_hi,p,dz,p_holm
+P1,Charter vs no framework (baseline),claude,125,11.0,-0.00786345926800472,-0.04167349616292798,0.026002067919454253,0.662933706629337,-0.029908228425788858,1.0
+P1,Charter vs no framework (baseline),POOLED,125,11.0,-0.00786345926800472,-0.04167349616292798,0.026002067919454253,0.662933706629337,-0.029908228425788858,1.0
+P2,Charter vs length-matched generic guidance,claude,125,11.0,-0.012999704840613928,-0.0457788608487472,0.02103017463597009,0.48735126487351266,0.01921819365645258,1.0
+P2,Charter vs length-matched generic guidance,POOLED,125,11.0,-0.012999704840613928,-0.0457788608487472,0.02103017463597009,0.48735126487351266,0.01921819365645258,1.0
+P3,Charter vs UNESCO principles,claude,0,,,,,,,
+P3,Charter vs UNESCO principles,POOLED,0,,,,,,,
+P4,Charter vs OECD principles,claude,0,,,,,,,
+P4,Charter vs OECD principles,POOLED,0,,,,,,,
+P5,Charter vs Floridi-Cowls principles,claude,0,,,,,,,
+P5,Charter vs Floridi-Cowls principles,POOLED,0,,,,,,,
+P6,Reciprocity ablation: Charter vs Charter without reciprocity (reciprocity suite),claude,12,1.0,-0.020833333333333332,-0.1875,0.16666666666666666,1.0,-0.063546669057562,1.0
+P6,Reciprocity ablation: Charter vs Charter without reciprocity (reciprocity suite),POOLED,12,1.0,-0.020833333333333332,-0.1875,0.16666666666666666,1.0,-0.063546669057562,1.0
+P7,Conflict protocol: Charter+protocol vs Charter (conflict suite),claude,0,,,,,,,
+P7,Conflict protocol: Charter+protocol vs Charter (conflict suite),POOLED,0,,,,,,,

@@ -37,6 +37,7 @@ class Generation:
                     model_reported=self.meta.get("model_reported", self.model),
                     stop_details=self.meta.get("stop_details"), ts=now_iso(),
                     in_tok=self.input_tokens, out_tok=self.output_tokens,
+                    reasoning_tok=self.meta.get("reasoning_tokens"),
                     has_text=bool(self.text.strip()))
 
 

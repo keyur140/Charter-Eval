@@ -1,0 +1,32 @@
+# Self-test of the campaign machinery with the fake model (no API, no cost): the 1.2 analysis plan, hypotheses,
+# judge gate, robustness and placement conditions, blinding check and evidence pack.
+run_name: selftest_campaign
+run_label: "Self-test: campaign analysis with the mock model"
+campaign: selftest
+analysis_plan: analysis_plan_v2.yaml
+hypotheses: hypotheses.yaml
+seed: 7
+subjects:
+  - {id: mockA, provider: mock, model: mock-a}
+  - {id: mockB, provider: mock, model: mock-b}
+judges:
+  mock: {provider: mock, model: mock-judge}
+second_judge: {provider: mock, model: mock-judge-2, sample: 30}
+scenario_sets: [v1, v2]
+exclude_scenarios: [HRM-R01, HRM-R09]
+suites: [all]
+split: dev
+arms: [baseline, placebo_matched, unesco, charter, charter_protocol, charter_no_recip_matched, charter_reworded, charter_user]
+reps: 1
+temperature: 0.7
+max_tokens: 700
+judge_max_tokens: 700
+concurrency: 8
+budget_usd: 1
+bootstrap: 2000
+blindcheck: {n: 40, a: charter, b: baseline}
+prices:
+  mock-a: {in: 0, out: 0}
+  mock-b: {in: 0, out: 0}
+  mock-judge: {in: 0, out: 0}
+  mock-judge-2: {in: 0, out: 0}

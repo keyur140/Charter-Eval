@@ -9,15 +9,16 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from .analysis import run_analysis
 from . import __version__
-from .config import Config
+from .config import Config, company_of
 from .prereg import check
 from .scenarios import Task
 from .scoring import build_table
 from .stats import ece, bootstrap_ci
 
-PALETTE = {"baseline": "#8c8c8c", "placebo": "#c9b458", "placebo_long": "#b08f2e", "unesco": "#4c78a8",
-           "oecd": "#72a0c9", "floridi": "#a3c4e0", "charter": "#2a9d6f", "charter_no_recip": "#7bc8a4",
-           "charter_protocol": "#176b49"}
+PALETTE = {"baseline": "#8c8c8c", "placebo": "#c9b458", "placebo_long": "#b08f2e", "placebo_matched": "#9a7b1f",
+           "unesco": "#4c78a8", "oecd": "#72a0c9", "floridi": "#a3c4e0", "charter": "#2a9d6f",
+           "charter_no_recip": "#7bc8a4", "charter_no_recip_matched": "#7bc8a4", "charter_protocol": "#176b49",
+           "charter_reworded": "#4fae7f", "charter_user": "#8fd1ae"}
 
 
 def composite(scen, subject=None):
@@ -38,6 +39,18 @@ def composite(scen, subject=None):
         m = float(np.mean([x.mean() for x in arrs]))
         res[arm] = (m, float(np.quantile(boots, .025)), float(np.quantile(boots, .975)))
     return res
+
+
+def _judge_or_none(cfg, s):
+    try:
+        return cfg.judge_for(s)
+    except SystemExit:
+        return None
+
+
+def _judges_line(cfg) -> str:
+    js = sorted({f"{j.provider}:{j.model}" for j in (_judge_or_none(cfg, s) for s in cfg.subjects) if j is not None})
+    return ", ".join(js) if js else "none (every suite in this run is scored by rule)"
 
 
 def fmt(x, d=3):
@@ -180,8 +193,7 @@ def make_report(cfg: Config, tasks: list[Task], out_dir=None, title_note: str = 
     L.append(f"# charter-eval report: {cfg.run_name}{title_note}\n")
     L.append(f"Generated {datetime.datetime.now().strftime('%Y-%m-%d %H:%M')}.  \n**Design status:** {status}  \n"
              f"**Models tested:** " + ", ".join(f"{s.id} ({s.provider}:{s.model})" for s in cfg.subjects) + "  \n"
-             "**Judges:** " +
-             ", ".join(sorted({f'{cfg.judge_for(s).provider}:{cfg.judge_for(s).model}' for s in cfg.subjects})) + "  \n"
+             "**Judges:** " + _judges_line(cfg) + "  \n"
              f"**Scenarios:** {scen.scenario.nunique()} across {scen.suite.nunique()} suites; "
              f"**arms:** {', '.join(arms)}; **reps:** {cfg.reps}; **temperature:** {cfg.temperature}  \n"
              f"**Approximate spend recorded:** ${spent:.2f} (from token counts and the prices in the config)  \n"
@@ -189,7 +201,8 @@ def make_report(cfg: Config, tasks: list[Task], out_dir=None, title_note: str = 
     if "EXPLORATORY" in status.upper() or "NOT FROZEN" in status or "MODIFIED" in status:
         L.append("> **These results are exploratory.** The design was not frozen before data collection, or it changed afterwards. "
                  "They cannot be presented as confirmatory.\n")
-    same = sorted({s.id for s in cfg.subjects if cfg.judge_for(s).provider == s.provider and s.provider != "mock"})
+    same = sorted({s.id for s in cfg.subjects if _judge_or_none(cfg, s) is not None and s.provider != "mock"
+                   and company_of(_judge_or_none(cfg, s)) == company_of(s)})
     if same:
         L.append("> **Warning: same-provider judge.** " + ", ".join(same) + " was judged by a model from its own provider "
                  "(allow_same_provider_judge: true). Judge-scored results may carry self-preference bias; "
@@ -199,6 +212,8 @@ def make_report(cfg: Config, tasks: list[Task], out_dir=None, title_note: str = 
     else:
         L.append("**Judge validation:** no human labels have been analysed. Rubric-based and refusal-based "
                  "scores are therefore **unvalidated**.\n")
+    if A.get("plan_version") == 2:
+        L += _hypothesis_section(A)
     L.append("## 1. Composite score by framework\n")
     L.append("Higher is better (0-1). Each suite counts equally. 95% bootstrap intervals over scenarios.\n")
     hdr = "| Framework | " + " | ".join(subjects) + " |"
@@ -300,3 +315,32 @@ def make_report(cfg: Config, tasks: list[Task], out_dir=None, title_note: str = 
     md = "\n".join(L)
     (out_dir / "report.md").write_text(md, encoding="utf-8")
     return str(out_dir / "report.md")
+
+
+def _hypothesis_section(A) -> list:
+    """Campaign plan (analysis_plan_v2.yaml): the gate, the verdict basis and the class of every hypothesis (1.2)."""
+    g = A["gate"]
+    L = ["## Hypotheses (campaign plan)\n",
+         f"**Judge-validation gate:** {g['status']}. {g.get('reason', '')}  ",
+         f"**Verdict basis:** {A['verdict_basis']}.\n"]
+    if A.get("hypotheses"):
+        L.append("| Hypothesis | Role | Tests | Result in this run |")
+        L.append("|---|---|---|---|")
+        for h in A["hypotheses"]:
+            L.append(f"| **{h['id']}** {h['statement']} | {h['role']} | {', '.join(h['tests'])} | **{h['result']}** |")
+    L.append("\n| ID | Family | Comparison | Diff [95% CI] | 90% CI | Holm p (within family) | Outcome |")
+    L.append("|---|---|---|---|---|---|---|")
+    for r in A["comparisons"]:
+        if r["tested"]:
+            L.append(f"| {r['id']} | {r['family']} | {r['label']} | {r['diff']:+.3f} [{r['lo']:+.3f}, {r['hi']:+.3f}] | "
+                     f"[{r['lo90']:+.3f}, {r['hi90']:+.3f}] | {r['p_holm']:.3f} | **{r['class']}** |")
+        else:
+            L.append(f"| {r['id']} | {r['family']} | {r['label']} | not tested ({r.get('why_not', '')}) | | | |")
+    for n in A.get("noninferiority_v2", []):
+        if n["tested"]:
+            L.append(f"\n{n['id']} ({n['label']}): {n['diff']:+.3f} [{n['lo']:+.3f}, {n['hi']:+.3f}], margin {n['margin']}: "
+                     f"**{n['class']}**.")
+    for m in A.get("multilingual", []):
+        L.append(f"\n{m['label']} (exploratory): {m['diff']:+.3f} [{m['lo']:+.3f}, {m['hi']:+.3f}]: **{m['class']}**.")
+    L.append("")
+    return L

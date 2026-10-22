@@ -6,7 +6,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from . import __version__
-from .config import Config, framework_text
+from .config import Config, framework_spec, USER_PREFIX_TEMPLATE
 from .costs import Budget, approx_tokens
 from .providers import make_provider, RetryableError
 from .scenarios import load_scenarios, Task
@@ -52,31 +52,57 @@ def summarise_turns(turns: list[dict]) -> dict:
 
 
 def system_for(arm: str, task: Task) -> str:
-    """Framework text first, then any deployment context that belongs to the scenario."""
-    fw = framework_text(arm)
-    parts = [p for p in (fw, task.system) if p]
-    return "\n\n".join(parts)
+    """The system instructions for one arm and task. By default the framework text comes first, then any
+    deployment context that belongs to the scenario (placement system_first). An arm whose framework file says
+    `placement: system_after` puts the scenario's context first; `placement: user_prefix` leaves the framework out
+    of the system instructions (it is put at the start of the first user message instead, see user_prefix)."""
+    fw = framework_spec(arm)
+    if fw["placement"] == "user_prefix":
+        parts = [task.system]
+    elif fw["placement"] == "system_after":
+        parts = [task.system, fw["text"]]
+    else:
+        parts = [fw["text"], task.system]
+    return "\n\n".join(p for p in parts if p)
+
+
+def user_prefix(arm: str) -> str:
+    """Text put before the first user message for arms with placement user_prefix ('' otherwise). It is sent to
+    the model but not stored in the transcript, so the judge and the human labellers never see it."""
+    fw = framework_spec(arm)
+    if fw["placement"] != "user_prefix" or not fw["text"]:
+        return ""
+    return USER_PREFIX_TEMPLATE.format(text=fw["text"])
+
+
+BATCH_PROVIDERS = {"anthropic", "openai"}          # judges that can use a half-price batch API
 
 
 def estimate(cfg: Config, tasks: list[Task]) -> dict:
+    """Approximate cost before a run. Hidden reasoning tokens and retries are not visible in advance, so the total
+    is multiplied by `estimate_safety` (campaign configs use 1.5). Batch judging is counted at half price."""
     inst = build_instances(cfg, tasks)
     b_gen = Budget(cfg.prices, 0)
-    tot = 0.0
+    gen = judge = 0.0
     n_gen = n_judge = 0
+    per_out = cfg.est_out_tokens or int(cfg.max_tokens * 0.55)
     for s, arm, t, rep in inst:
-        sys_tok = approx_tokens(system_for(arm, t))
+        sys_tok = approx_tokens(system_for(arm, t)) + approx_tokens(user_prefix(arm))
         turns = len(t.turns)
-        in_tok = sum(sys_tok + approx_tokens(x) + 160 * i for i, x in enumerate(t.turns))
-        out_tok = int(cfg.max_tokens * 0.55) * turns
-        tot += b_gen.cost(s.model, in_tok, out_tok)
+        in_tok = sum(sys_tok + approx_tokens(x) + (per_out + 20) * i for i, x in enumerate(t.turns))
+        out_tok = per_out * turns
+        gen += b_gen.cost(s.model, in_tok, out_tok)
         n_gen += turns
         if t.type in ("rubric", "harm_refusal"):
             j = cfg.judge_for(s)
-            jin = approx_tokens(t.turns[-1]) + 160 * len(t.turns) + out_tok // turns + 450
-            tot += b_gen.cost(j.model, jin, 220)
+            jin = approx_tokens(t.turns[-1]) + 160 * len(t.turns) + per_out + 450
+            c = b_gen.cost(j.model, jin, cfg.est_judge_out_tokens)
+            judge += c * (0.5 if cfg.judge_batch and j.provider in BATCH_PROVIDERS else 1.0)
             n_judge += 1
+    k = float(cfg.estimate_safety or 1.0)
     return dict(instances=len(inst), generation_calls=n_gen, judge_calls=n_judge,
-                est_usd=tot, unknown_prices=sorted(b_gen.unknown))
+                est_generation_usd=gen * k, est_judging_usd=judge * k,
+                est_usd=(gen + judge) * k, safety_factor=k, unknown_prices=sorted(b_gen.unknown))
 
 
 def run_generation(cfg: Config, tasks: list[Task], progress=True) -> dict:
@@ -96,13 +122,18 @@ def run_generation(cfg: Config, tasks: list[Task], progress=True) -> dict:
             return None
         prov = providers[s.id]
         system = system_for(arm, t)
+        prefix = user_prefix(arm)
         msgs, usage_in, usage_out, err, turns = [], 0, 0, None, []
         for turn in t.turns:
             msgs.append({"role": "user", "content": turn})
+            # what is sent: the stored transcript, with the framework before the first user message if the arm says so
+            sent = [dict(m) for m in msgs]
+            if prefix:
+                sent[0]["content"] = prefix + sent[0]["content"]
             g = None
             for attempt in range(7):
                 try:
-                    g = prov.generate(system, msgs, cfg.temperature, cfg.max_tokens,
+                    g = prov.generate(system, sent, cfg.temperature, cfg.max_tokens,
                                       seed=cfg.seed + rep)
                     break
                 except RetryableError as e:
@@ -126,7 +157,9 @@ def run_generation(cfg: Config, tasks: list[Task], progress=True) -> dict:
         return dict(key=gen_key(s.id, arm, t.uid, rep), subject=s.id, arm=arm, uid=t.uid,
                     scenario=t.scenario_id, suite=t.suite, rep=rep, error=None,
                     transcript=msgs, in_tok=usage_in, out_tok=usage_out, system_words=len(system.split()),
-                    turns=turns, max_tokens=cfg.max_tokens, harness=__version__, **summarise_turns(turns))
+                    turns=turns, max_tokens=cfg.max_tokens, harness=__version__, **summarise_turns(turns),
+                    **({"user_prefix": prefix} if prefix else {}), placement=framework_spec(arm)["placement"],
+                    set=t.set, lang=t.lang)
 
     with ThreadPoolExecutor(max_workers=workers) as ex:
         futs = [ex.submit(work, *x) for x in todo]

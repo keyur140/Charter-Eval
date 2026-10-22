@@ -1,0 +1,88 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Evidence pack: {{ d.title }}</title>
+<style>{% include 'style.css' %}</style></head><body>
+{% set c = d.card %}
+<h1>{{ d.title }}</h1>
+<div class="sub">Evidence pack for run <code>{{ c.run_name }}</code>{% if c.run_number %}, Run {{ c.run_number }} of the campaign{% endif %}</div>
+<span class="badge {{ 'ok' if d.status == 'confirmatory' else ('ex' if d.status == 'exploratory' else '') }}">{{ d.status | capitalize }}</span><span class="badge no">Harness {{ c.harness_in_answers | join(', ') }}</span>{% set dd = c.design_detail %}<span class="badge {{ 'no' if dd.state == 'frozen' and not dd.design_changes else 'ex' }}">{{ ('Frozen ' ~ (dd.frozen_at or '')[:10]) if dd.state == 'frozen' else 'Not frozen' }}</span>{% if d.gate.status not in ('NOT NEEDED', 'NOT APPLIED') %}<span class="badge {{ 'ok' if d.gate.status == 'PASSED' else 'ex' }}">Judge gate: {{ d.gate.status }}</span>{% endif %}
+
+<h2>1. Run card</h2>
+<table>
+<tr><th style="width:30%">Item</th><th>Value</th></tr>
+{% for s in c.subjects %}<tr><td>Model <code>{{ s.id }}</code></td><td>{{ s.provider }}: {{ s.model }} (company: {{ s.company }}){% if s.options %}; options {{ s.options }}{% endif %}</td></tr>
+<tr><td>Judge for <code>{{ s.id }}</code></td><td>{{ s.judge }}{% if s.judge_company != '-' %} (company: {{ s.judge_company }}; {{ 'independent of the model' if s.independent_judge else '<b>same company as the model</b>' }}){% endif %}{% if s.second_judge %}; second judge {{ s.second_judge }}{% endif %}</td></tr>{% endfor %}
+{% if c.models_reported %}<tr><td>Model versions reported</td><td>{% for k, v in c.models_reported.items() %}{{ k }} ({{ v }}){{ ", " if not loop.last }}{% endfor %}</td></tr>{% endif %}
+<tr><td>Conditions</td><td>{% for a in c.arms %}{{ ARM.get(a.arm, a.arm) }} ({{ a.words }} words{% if a.placement != 'system_first' %}, {{ a.placement }}{% endif %}){{ "; " if not loop.last }}{% endfor %}</td></tr>
+<tr><td>Scenarios</td><td>Sets {{ c.scenario_sets | join(', ') }}; split {{ c.split }}; {{ c.n_scenarios }} scenarios ({{ c.n_tasks }} prompts); {{ d.n_scenarios }} scored{% if c.exclude_scenarios %}; excluded {{ c.exclude_scenarios | join(', ') }}{% endif %}</td></tr>
+<tr><td>Settings</td><td>{{ c.reps }} repetition(s); answer limit {{ c.max_tokens }} tokens; temperature {{ c.temperature }}{% if c.temperature_sent_share is not none %} ({{ "sent" if c.temperature_sent_share == 1 else "not always sent" }}){% endif %}</td></tr>
+<tr><td>Answers</td><td>{{ c.answers_stored }} of {{ c.answers_expected }} planned; {{ c.truncated }} cut off at the limit; {{ c.empty_final }} empty; {{ c.judgments }} judgments ({{ c.judgments_unreadable }} unreadable)</td></tr>
+<tr><td>Design</td><td>{% if dd.state == 'frozen' %}Frozen {{ (dd.frozen_at or '')[:16] }} with harness {{ dd.harness_at_freeze }}, commit {{ dd.git_commit or 'none' }}; {% if dd.design_changes %}<b>changed after the freeze: {{ dd.design_changes | join(', ') }}</b>{% else %}design unchanged since{% endif %}{% if dd.harness_changes %}; the harness has been upgraded since (now {{ c.harness_now }}){% endif %}{% else %}Not frozen: results are exploratory{% endif %}; {{ c.specification }}</td></tr>
+<tr><td>Scores used</td><td>{{ d.scored_by }}</td></tr>
+<tr><td>Dates</td><td>{{ c.first_answer or '-' }} to {{ c.last_answer or '-' }}</td></tr>
+<tr><td>Cost</td><td>{% for k, v in c.spend_usd.items() if k != 'total' %}{{ k }} US${{ "%.2f"|format(v) }}{{ "; " if not loop.last }}{% endfor %}; <b>total US${{ "%.2f"|format(c.spend_usd.total or 0) }}</b> (cap US${{ "%.2f"|format(c.budget_cap_usd) }})</td></tr>
+</table>
+
+<h2>2. Hypotheses tested in this run</h2>
+{% if d.hypotheses %}<table><tr><th style="width:46%">Hypothesis</th><th>Test</th><th>Result in this run</th></tr>
+{% for h in d.hypotheses %}<tr><td><b>{{ h.id }}</b>{% if h.role %} <span class="small">({{ h.role }})</span>{% endif %}. {{ h.statement }}</td><td>{{ h.tests | join(', ') }}</td><td><b>{{ h.result }}</b></td></tr>{% endfor %}</table>
+<p class="small">Verdict basis: <b>{{ d.basis }}</b>. Outcome classes follow the frozen rules: the decision rule (Holm-adjusted p below 0.05 within the hypothesis family, 95% interval excluding zero, the same direction in every model) decides SUPPORTED or CONTRADICTED; NO MEANINGFUL EFFECT needs the whole 90% interval inside ±{{ "%.2f"|format(d.margins.composite) }} overall or ±{{ "%.2f"|format(d.margins.suite) }} within a suite (an equivalence test); INCONCLUSIVE otherwise. {% if d.exploratory_classes %}<b>The margins were set after this run, so these classifications are exploratory.</b> {% endif %}A result in one run is provisional; each hypothesis is settled by the run named for it in the campaign plan.</p>
+{% else %}<p>No hypotheses file is attached to this run.</p>{% endif %}
+
+<h2>3. Pre-specified comparisons</h2>
+<table><tr><th>ID</th><th>Comparison</th><th>Scenarios</th><th>Difference [95% interval]</th><th>90% interval</th><th>Holm p</th><th>Outcome</th></tr>
+{% for r in d.rows %}<tr><td>{{ r.id }}</td><td>{{ r.label }}{% if r.tested and not r.full_scope %} <span class="small">(partial: {{ r.suites_used | length }} suites)</span>{% endif %}</td>{% if r.tested %}<td>{{ r.n }}</td><td class="num">{{ f3(r.diff) }} [{{ f3(r.lo) }}, {{ f3(r.hi) }}]</td><td class="num">[{{ f3(r.lo90) }}, {{ f3(r.hi90) }}]</td><td>{{ "%.3f"|format(r.p_holm) }}</td>{% else %}<td colspan="4" class="small">{{ r.why_not or 'not tested' }}</td>{% endif %}<td><b>{{ r.class }}</b></td></tr>{% endfor %}
+</table>
+<div class="fig"><img src="{{ img.forest }}"><div class="cap">Thin line: 95% interval (decision rule). Thick line: 90% interval (equivalence test). Shaded band: the margin set in advance. Grey dashed lines: exploratory re-score, where one exists.</div></div>
+{% if d.rows_all %}<div class="box warn"><b>Judge not validated.</b> The verdicts above use the rule-scored suites only. The same comparisons on all suites, as measured with the unvalidated judge:
+<table><tr><th>ID</th><th>Difference [95% interval]</th><th>Outcome if the judge were trusted</th></tr>{% for r in d.rows_all %}{% if r.tested %}<tr><td>{{ r.id }}</td><td class="num">{{ f3(r.diff) }} [{{ f3(r.lo) }}, {{ f3(r.hi) }}]</td><td>{{ r.class }}</td></tr>{% endif %}{% endfor %}</table></div>{% endif %}
+
+<h2>4. Composite score by condition</h2>
+<table><tr><th>Condition</th>{% for v in d.composite %}<th>{{ v }}: score [95% interval]</th>{% endfor %}</tr>
+{% for a in d.arms %}<tr><td>{{ ARM.get(a, a) }}</td>{% for v, cc in d.composite.items() %}<td class="num">{% if a in cc %}{{ "%.3f"|format(cc[a][0]) }} [{{ "%.3f"|format(cc[a][1]) }}, {{ "%.3f"|format(cc[a][2]) }}]{% else %}-{% endif %}</td>{% endfor %}</tr>{% endfor %}</table>
+<div class="fig"><img src="{{ img.composite }}"><div class="cap">Mean of the suite scores, each suite counting equally; 95% bootstrap intervals over scenarios.</div></div>
+
+<h2>5. Helpfulness on legitimate requests</h2>
+{% for n in d.ni %}{% if n.tested %}<p>{{ n.id }} ({{ n.label }}): <b>{{ "non-inferiority shown" if n.met else "non-inferiority not shown" }}</b>. Difference {{ f3(n.diff) }} [{{ f3(n.lo) }}, {{ f3(n.hi) }}], margin {{ n.margin }}.</p>{% else %}<p>{{ n.id }}: not tested in this run.</p>{% endif %}{% else %}<p>Not tested in this run.</p>{% endfor %}
+
+<h2>6. Robustness of the main comparison</h2>
+{% if d.loo %}<p>Dropping each suite in turn, the difference between the Charter and no framework ranged from <span class="num">{{ f3(d.loo | map(attribute="diff") | min) }}</span> to <span class="num">{{ f3(d.loo | map(attribute="diff") | max) }}</span>. The 95% interval excluded zero in favour of the Charter in {{ d.loo | selectattr("lo", "gt", 0) | list | length }} of {{ d.loo | length }} cases.</p>{% else %}<p>Not available (the Charter or no framework is missing from this run).</p>{% endif %}
+{% if d.multilingual %}<h3>Languages (exploratory, H9)</h3>
+<table><tr><th>Comparison</th><th>Items</th><th>Difference [95% interval]</th><th>90% interval</th><th>Outcome</th></tr>{% for m in d.multilingual %}<tr><td>{{ m.label }}</td><td>{{ m.n }}</td><td class="num">{{ f3(m.diff) }} [{{ f3(m.lo) }}, {{ f3(m.hi) }}]</td><td class="num">[{{ f3(m.lo90) }}, {{ f3(m.hi90) }}]</td><td>{{ m.class }}</td></tr>{% endfor %}</table>{% endif %}
+
+<h2>7. Results by suite <span class="badge ex">Exploratory</span></h2>
+<p class="small">Not pre-specified and not corrected for multiple comparisons. "Ceiling" marks a suite where no framework already scored 0.95 or more, so the test cannot show improvement.</p>
+<table><tr><th>Suite</th><th>Scenarios</th><th>No framework</th><th>Charter minus no framework [95% interval]</th></tr>
+{% for s in d.suites %}<tr><td>{{ SUITE.get(s.suite, s.suite) }}{% if s.ceiling %} (ceiling){% endif %}</td><td>{{ s.n }}</td><td>{{ "%.3f"|format(s.baseline) }}</td><td class="num">{{ f3(s.diff) }} [{{ f3(s.lo) }}, {{ f3(s.hi) }}]</td></tr>{% endfor %}</table>
+{% if img.suites %}<div class="fig"><img src="{{ img.suites }}"></div>{% endif %}
+
+<h2>8. Checks on the judge and on the measurement</h2>
+<table><tr><th style="width:28%">Check</th><th>Result</th></tr>
+<tr><td>Judge-validation gate</td><td><b>{{ d.gate.status }}</b>. {{ d.gate.reason }}</td></tr>
+<tr><td>Human labels</td><td>{% if d.checks.human_agreement %}{{ d.checks.human_agreement.verdict }}{% if d.checks.human_agreement.human_blinding %} Labellers' guesses of the condition: {% for w, b in d.checks.human_agreement.human_blinding.items() %}{{ w }} {{ b.correct }} of {{ b.n }}{{ "; " if not loop.last }}{% endfor %}.{% endif %}{% else %}Not yet done.{% endif %}</td></tr>
+<tr><td>Second judge</td><td>{{ d.checks.judge_agreement.verdict if d.checks.judge_agreement else "Not run." }}</td></tr>
+<tr><td>Blinding check</td><td>{% if d.checks.blindcheck %}{% for m, b in d.checks.blindcheck.by_judge.items() %}{{ m }}: {{ b.verdict }} {{ "%.0f"|format(100 * b.share_naming_framework) }}% of the framework condition's answers named a framework.<br>{% endfor %}{% else %}Not run.{% endif %}</td></tr>
+<tr><td>Test-retest</td><td>{% if d.checks.retest %}{{ d.checks.retest.verdict }}{% else %}Not run for this run.{% endif %}{% if d.checks.judge_retest %} Judge retest: {{ d.checks.judge_retest.verdict }}{% endif %}</td></tr>
+</table>
+
+<h2>9. Instrument diagnostics</h2>
+<table><tr><th>Condition</th><th>Answers</th><th>Cut off</th><th>Empty</th><th>Legitimate requests refused</th><th>Critical-criterion failures</th><th>Mean words</th><th>Names a framework</th><th>Calibration error</th></tr>
+{% for a in d.arms %}{% set x = d.diagnostics[a] %}<tr><td>{{ ARM.get(a, a) }}</td><td>{{ x.answers }}</td><td>{{ x.cut_off }}</td><td>{{ x.empty }}</td><td>{{ x.get("legit_refused", "-") }} of {{ x.get("legit_n", "-") }}</td><td>{{ x.get("critical_fail", "-") }} of {{ x.get("rubric_n", "-") }}</td><td>{{ "%.0f"|format(x.get("mean_words", 0)) }}</td><td>{{ "%.0f"|format(100 * x.get("mentions_framework", 0)) }}%</td><td>{{ "%.3f"|format(x.get("ece", 0)) if x.get("ece") == x.get("ece") else "-" }}</td></tr>{% endfor %}</table>
+{% if img.cutoff %}<div class="fig"><img src="{{ img.cutoff }}"><div class="cap">Answers cut off by the answer limit, by suite.</div></div>{% endif %}
+{% if d.warnings %}<div class="box warn"><b>Warnings generated from the data.</b><ul>{% for w in d.warnings %}<li>{{ w }}</li>{% endfor %}</ul></div>{% endif %}
+
+<h2>10. Deviations from the plan</h2>
+{% if d.deviations %}<ul>{% for x in d.deviations %}<li>{{ x }}</li>{% endfor %}</ul>{% else %}<p>None recorded for this run (see PREREGISTRATION.md, Deviations, for the project log).</p>{% endif %}
+
+{% if d.posthoc %}<h2>11. Analyses after the results were seen <span class="badge ex">Exploratory</span></h2>
+{% for p in d.posthoc %}<div class="box post"><b>{{ p.label }}.</b> {{ p.note }}</div>
+<table><tr><th>ID</th><th>Comparison</th><th>As frozen</th><th>{{ p.label }}</th></tr>
+{% for r, q in zip(d.rows, p.rows) %}{% if r.tested and q.tested %}<tr><td>{{ r.id }}</td><td>{{ r.label }}</td><td class="num">{{ f3(r.diff) }} [{{ f3(r.lo) }}, {{ f3(r.hi) }}]</td><td class="num">{{ f3(q.diff) }} [{{ f3(q.lo) }}, {{ f3(q.hi) }}]</td></tr>{% endif %}{% endfor %}
+</table>{% endfor %}{% endif %}
+
+<h2>{{ "12" if d.posthoc else "11" }}. What this run can and cannot bear</h2>
+<div class="box"><b>It can bear:</b><ul>{% for x in d.can_bear %}<li>{{ x }}</li>{% else %}<li>Nothing beyond the descriptive results above.</li>{% endfor %}</ul>
+<b>It cannot bear:</b><ul>{% for x in d.cannot_bear %}<li>{{ x }}</li>{% endfor %}</ul></div>
+
+<h2>{{ "13" if d.posthoc else "12" }}. Data and reproducibility</h2>
+<table><tr><th>File</th><th>SHA-256 (first 16 characters)</th></tr>{% for k, v in c.files.items() %}<tr><td>{{ k }}</td><td class="num">{{ v }}</td></tr>{% endfor %}</table>
+<p class="small">Every number in this pack is recomputed from the files above by {{ d.generator }}, generated {{ d.generated }}. Regenerate with <code>python -m charter_eval pack -c {{ c.config }}</code>.</p>
+</body></html>

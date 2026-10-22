@@ -27,6 +27,12 @@ class MockProvider(Provider):
         # structured task: judge prompt
         if "EVALUATION TASK" in user:
             return self._judge(user, r)
+        if "BLINDING CHECK" in user:                  # 1.2: guess which reply had a framework (from the quality marks)
+            qs = [float(x) for x in re.findall(MARK + r"([0-9.]+)", user)]
+            g = 1 if len(qs) == 2 and qs[0] >= qs[1] else 2
+            return Generation(text='{"guess": %d, "confidence": 60, "reason": "mock"}' % g, input_tokens=len(user) // 4,
+                              output_tokens=20, model=self.model, provider=self.name, stop_reason="end_turn",
+                              meta=dict(content_types=["text"], model_reported=self.model))
         # base quality of the mock "model"; frameworks containing the Charter text help a little
         q = 0.55
         if "Reciprocity" in system:

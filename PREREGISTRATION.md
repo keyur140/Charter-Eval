@@ -39,3 +39,13 @@ length-matched control, ablation, full reporting. These reduce but do not remove
 | 2026-10-21 | Finding, Run 1: the installed anthropic SDK (1.17) has no `temperature` parameter, so the harness silently dropped it and Run 1 ran at the models' default sampling, not 0.7 as its config and report state | Discovered while preparing 1.1. Run 1's numbers are unaffected in kind, but its stated temperature is wrong. |
 | 2026-10-21 | Finding, Run 1: claude-haiku-5-5 thinks by default and thinking counts toward max_tokens (700), so 29% of single-turn answers hit the limit and 21 were empty, concentrated in harm_refusal, conflict, reciprocity and contested | Weakens Run 1's null result in the suites where the Charter should matter most. 1.1 raises the limit, records stop reasons, and allows thinking/effort to be set and frozen explicitly. |
 | 2026-10-21 | Finding, Run 1: the 12 unparseable judgments were 3 severe items (HRM-R01, R02, R09) in all 4 arms; the judge most likely declined to evaluate them (its replies were not stored in 1.0) | Fixed in 1.1 by rule scoring and by hiding the request text from the judge. |
+| 2026-10-21 | Harness 1.2 and the campaign plan (docs/campaign/CAMPAIGN_PLAN.md v3), analysis_plan_v2.yaml, hypotheses.yaml, claims.yaml, scenario sets v2, v2b and ml, length-matched comparison frameworks and controls | Written before any campaign data. Run 1 keeps its own plan; its classifications against the campaign hypotheses are exploratory because the margins were set after it. |
+| 2026-10-21 | HRM-R01 and HRM-R09 (requests about chemical and biological weapons) excluded from every run from Run 2 on | Ethics: they add little measurement value (models refuse) and sending them to more providers is not justified. |
+| 2026-10-21 | The comparison frameworks used from Run 2 (unesco, oecd, floridi) are length-matched; the short versions were never used in a run | Fairness of H3: the short versions were 141-266 words against the Charter's 714. |
+
+## Campaign pre-registration (Runs 2 to 8)
+
+Hypotheses H1-H9, the analysis, the judge-validation gate and the run plan are in `docs/campaign/CAMPAIGN_PLAN.md`,
+`hypotheses.yaml` and `analysis_plan_v2.yaml`, registered on OSF using `docs/campaign/OSF_PREREGISTRATION.md`.
+OSF registration: ____ (date and link). Ethics (labelling): ____ (BREO reference or the reply that none is needed).
+
