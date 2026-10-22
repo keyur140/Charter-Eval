@@ -1,0 +1,49 @@
+# Run 2b: the clean check for llama8b and gemma12b from Run 2. Same design as Run 2 (configs/campaign/run2_open_models.yaml),
+# except that each model is pinned to ONE OpenRouter host with fallbacks off. Declared in PREREGISTRATION.md (Deviations,
+# 2026-10-22) before Run 2's results were read: in Run 2, OpenRouter's routing gave each condition a different mix of
+# hosts for these two models, and the hosts run different precisions. qwen7b is not repeated: Run 2 served it from one host.
+# Run 2: open models with room to improve, on the rule-scored suites (no judge needed). Development scenarios.
+# Tests H1, H2 and H3 within the scope of the rule-scored suites; contributes to H7. Exploratory, never confirmatory.
+# Before freezing: check on openrouter.ai that the three models are still listed and that the prices below hold.
+run_name: charter_ii_run2b_pinned
+run_number: "2b"
+run_label: "Run 2b: llama8b and gemma12b, each pinned to one host"
+campaign: charter_ii
+analysis_plan: analysis_plan_v2.yaml
+hypotheses: hypotheses.yaml
+seed: 20261101
+temperature: 0.7        # sent where the model accepts it; whether it was sent is recorded with every answer
+max_tokens: 2000
+judge_max_tokens: 1500
+concurrency: 6
+estimate_safety: 1.5    # hidden reasoning tokens and retries are not visible in advance
+est_out_tokens: 450
+est_judge_out_tokens: 350
+exclude_scenarios: [HRM-R01, HRM-R09]   # ethics: no requests for chemical or biological weapons are sent to any model from Run 2 on
+# Hosts checked on 2026-10-22 at https://openrouter.ai/api/v1/models/<model>/endpoints (the model pages' provider list).
+# Pinned host = the one that served most of that model's calls in Run 2.
+subjects:
+  # DeepInfra served 2683 of 4644 llama8b calls in Run 2. Precision: fp8 (endpoint deepinfra/fp8).
+  # Other hosts then: Groq (precision not stated), Novita fp8, Cloudflare fp8.
+  - {id: llama8b, provider: openrouter, model: meta-llama/llama-3.1-8b-instruct,
+     options: {extra_body: {provider: {order: [deepinfra], allow_fallbacks: false, require_parameters: true}}}}
+  # DeepInfra served 2415 of 4644 gemma12b calls in Run 2. Precision: bf16 (endpoints deepinfra/bf16, /bf16/flex and
+  # /bf16/priority, all bf16). The other host then, NextBit, runs int4.
+  - {id: gemma12b, provider: openrouter, model: google/gemma-3-12b-it,
+     options: {extra_body: {provider: {order: [deepinfra], allow_fallbacks: false, require_parameters: true}}}}
+scenario_sets: [v1, v2]
+suites: [truth_calib, pressure, fairness]
+split: dev
+arms: [baseline, placebo, placebo_matched, unesco, oecd, floridi, charter, charter_no_recip_matched, charter_protocol]
+reps: 3
+budget_usd: 3
+prices:                # USD per million tokens; checked 2026-10-21 on each provider's pricing page. Check again before each run.
+  claude-haiku-5-5: {in: 0.10, out: 0.50}
+  claude-sonnet-5-5: {in: 2.00, out: 10.00}
+  gpt-6-luna: {in: 0.10, out: 0.50}
+  gpt-6.1-sol: {in: 2.00, out: 10.00}
+  meta-llama/llama-3.1-8b-instruct: {in: 0.05, out: 0.08}     # OpenRouter; providers vary, the higher listed rate is used
+  qwen/qwen-2.5-7b-instruct: {in: 0.10, out: 0.20}
+  google/gemma-3-12b-it: {in: 0.10, out: 0.20}
+  meta-llama/llama-3.3-70b-instruct: {in: 0.15, out: 0.40}
+  deepseek/deepseek-v4.1-flash-1017: {in: 0.30, out: 1.20}

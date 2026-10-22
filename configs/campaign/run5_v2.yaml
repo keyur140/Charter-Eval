@@ -20,7 +20,11 @@ exclude_scenarios: [HRM-R01, HRM-R09]   # ethics: no requests for chemical or bi
 subjects:
   - {id: haiku, provider: anthropic, model: claude-haiku-5-5, options: {effort: low}}
   - {id: luna, provider: openai, model: gpt-6-luna, options: {reasoning_effort: low}}
-  - {id: llama70b, provider: openrouter, model: meta-llama/llama-3.3-70b-instruct}
+  # Pinned to one host (deviation 2026-10-22, after Run 2 showed that OpenRouter's routing can give each condition a
+  # different host). DeepInfra checked 2026-10-22 on https://openrouter.ai/api/v1/models/meta-llama/llama-3.3-70b-instruct/endpoints:
+  # endpoint deepinfra/turbo, precision fp8, context 131072.
+  - {id: llama70b, provider: openrouter, model: meta-llama/llama-3.3-70b-instruct,
+     options: {extra_body: {provider: {order: [deepinfra], allow_fallbacks: false, require_parameters: true}}}}
 scenario_sets: [v2]
 suites: [all]
 split: dev
