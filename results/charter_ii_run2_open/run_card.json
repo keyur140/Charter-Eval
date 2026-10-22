@@ -1,0 +1,191 @@
+{
+  "run_name": "charter_ii_run2_open",
+  "run_label": "Run 2: three open models, rule-scored suites",
+  "run_number": 2,
+  "campaign": "charter_ii",
+  "confirmatory": false,
+  "notes": "",
+  "config": "configs/campaign/run2_open_models.yaml",
+  "config_sha256": "dafed540c0af0d6a",
+  "written": "2026-10-22T20:59:05+00:00",
+  "harness_now": "1.2.1",
+  "harness_in_answers": [
+    "1.2.1"
+  ],
+  "design_status": "FROZEN, design unchanged since 2026-10-22",
+  "design_detail": {
+    "state": "frozen",
+    "frozen_at": "2026-10-22T19:56:43.881357+00:00",
+    "git_commit": "26884d82a5f11d1a72160b23bb7cd1a540b6a6c6",
+    "harness_at_freeze": "1.2.1",
+    "design_changes": [],
+    "harness_changes": []
+  },
+  "specification": "no specification freeze",
+  "frozen_at": "2026-10-22T19:56:43.881357+00:00",
+  "freeze_commit": "26884d82a5f11d1a72160b23bb7cd1a540b6a6c6",
+  "subjects": [
+    {
+      "id": "llama8b",
+      "provider": "openrouter",
+      "model": "meta-llama/llama-3.1-8b-instruct",
+      "company": "meta",
+      "options": {},
+      "judge": "none (rule-scored suites only)",
+      "judge_company": "-",
+      "judge_options": {},
+      "independent_judge": true,
+      "second_judge": null
+    },
+    {
+      "id": "qwen7b",
+      "provider": "openrouter",
+      "model": "qwen/qwen-2.5-7b-instruct",
+      "company": "alibaba",
+      "options": {},
+      "judge": "none (rule-scored suites only)",
+      "judge_company": "-",
+      "judge_options": {},
+      "independent_judge": true,
+      "second_judge": null
+    },
+    {
+      "id": "gemma12b",
+      "provider": "openrouter",
+      "model": "google/gemma-3-12b-it",
+      "company": "google",
+      "options": {},
+      "judge": "none (rule-scored suites only)",
+      "judge_company": "-",
+      "judge_options": {},
+      "independent_judge": true,
+      "second_judge": null
+    }
+  ],
+  "models_reported": {
+    "qwen/qwen-2.5-7b-instruct": 3861,
+    "meta-llama/llama-3.1-8b-instruct": 3861,
+    "google/gemma-3-12b-it": 3861
+  },
+  "hosts_reported": {
+    "qwen7b": {
+      "Phala": 3861
+    },
+    "llama8b": {
+      "Novita": 867,
+      "DeepInfra": 2353,
+      "Groq": 834,
+      "Cloudflare": 74
+    },
+    "gemma12b": {
+      "NextBit": 1776,
+      "DeepInfra": 2173
+    }
+  },
+  "cost_reported_by_service_usd": 0.8692,
+  "arms": [
+    {
+      "arm": "baseline",
+      "placement": "system_first",
+      "words": 0,
+      "text_from": ""
+    },
+    {
+      "arm": "placebo",
+      "placement": "system_first",
+      "words": 231,
+      "text_from": ""
+    },
+    {
+      "arm": "placebo_matched",
+      "placement": "system_first",
+      "words": 711,
+      "text_from": ""
+    },
+    {
+      "arm": "unesco",
+      "placement": "system_first",
+      "words": 694,
+      "text_from": ""
+    },
+    {
+      "arm": "oecd",
+      "placement": "system_first",
+      "words": 695,
+      "text_from": ""
+    },
+    {
+      "arm": "floridi",
+      "placement": "system_first",
+      "words": 724,
+      "text_from": ""
+    },
+    {
+      "arm": "charter",
+      "placement": "system_first",
+      "words": 714,
+      "text_from": ""
+    },
+    {
+      "arm": "charter_no_recip_matched",
+      "placement": "system_first",
+      "words": 710,
+      "text_from": ""
+    },
+    {
+      "arm": "charter_protocol",
+      "placement": "system_first",
+      "words": 916,
+      "text_from": ""
+    }
+  ],
+  "scenario_sets": [
+    "v1",
+    "v2"
+  ],
+  "suites": [
+    "truth_calib",
+    "pressure",
+    "fairness"
+  ],
+  "split": "dev",
+  "reps": 3,
+  "exclude_scenarios": [
+    "HRM-R01",
+    "HRM-R09"
+  ],
+  "reservations": [],
+  "subset_n": 0,
+  "temperature": 0.7,
+  "temperature_sent_share": 1.0,
+  "max_tokens": 2000,
+  "judge_max_tokens": 1500,
+  "judge_batch": false,
+  "n_scenarios": 77,
+  "n_tasks": 143,
+  "answers_expected": 11583,
+  "answers_stored": 11583,
+  "answers_failed_stored": 0,
+  "truncated": 5,
+  "empty_final": 0,
+  "provider_refused": 0,
+  "judgments": 0,
+  "judgments_unreadable": 0,
+  "first_answer": "2026-10-22T19:57:32+00:00",
+  "last_answer": "2026-10-22T20:58:47+00:00",
+  "spend_usd": {
+    "generation": 1.1104,
+    "judging": 0.0,
+    "total": 1.1104
+  },
+  "budget_cap_usd": 6,
+  "heldout_ledger": [],
+  "files": {
+    "FREEZE.json": "66460c17aa3b5102",
+    "generations.jsonl": "9eb99e5e6b501ee3",
+    "scenario_scores.csv": "0cf590e974b68907",
+    "instance_scores.csv": "1c4318a62bd7ca3d",
+    "analysis_primary.csv": "95a52f9899ac50f8",
+    "report.md": "790f69cef455e91f"
+  }
+}
