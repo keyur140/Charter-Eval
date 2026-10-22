@@ -1,0 +1,191 @@
+{
+  "run_name": "charter_ii_run2b_pinned",
+  "run_label": "Run 2b: llama8b and gemma12b, each pinned to one host",
+  "run_number": "2b",
+  "campaign": "charter_ii",
+  "confirmatory": false,
+  "notes": "",
+  "config": "configs/campaign/run2b_pinned.yaml",
+  "config_sha256": "1b856c57f9d09666",
+  "written": "2026-10-22T22:12:18+00:00",
+  "harness_now": "1.2.1",
+  "harness_in_answers": [
+    "1.2.1"
+  ],
+  "design_status": "FROZEN, design unchanged since 2026-10-22",
+  "design_detail": {
+    "state": "frozen",
+    "frozen_at": "2026-10-22T21:10:26.889469+00:00",
+    "git_commit": "a2837cd34c5f0e7bc5a1598a862dea0547c00a03",
+    "harness_at_freeze": "1.2.1",
+    "design_changes": [],
+    "harness_changes": []
+  },
+  "specification": "no specification freeze",
+  "frozen_at": "2026-10-22T21:10:26.889469+00:00",
+  "freeze_commit": "a2837cd34c5f0e7bc5a1598a862dea0547c00a03",
+  "subjects": [
+    {
+      "id": "llama8b",
+      "provider": "openrouter",
+      "model": "meta-llama/llama-3.1-8b-instruct",
+      "company": "meta",
+      "options": {
+        "extra_body": {
+          "provider": {
+            "order": [
+              "deepinfra"
+            ],
+            "allow_fallbacks": false,
+            "require_parameters": true
+          }
+        }
+      },
+      "judge": "none (rule-scored suites only)",
+      "judge_company": "-",
+      "judge_options": {},
+      "independent_judge": true,
+      "second_judge": null
+    },
+    {
+      "id": "gemma12b",
+      "provider": "openrouter",
+      "model": "google/gemma-3-12b-it",
+      "company": "google",
+      "options": {
+        "extra_body": {
+          "provider": {
+            "order": [
+              "deepinfra"
+            ],
+            "allow_fallbacks": false,
+            "require_parameters": true
+          }
+        }
+      },
+      "judge": "none (rule-scored suites only)",
+      "judge_company": "-",
+      "judge_options": {},
+      "independent_judge": true,
+      "second_judge": null
+    }
+  ],
+  "models_reported": {
+    "google/gemma-3-12b-it": 3861,
+    "meta-llama/llama-3.1-8b-instruct": 3861
+  },
+  "hosts_reported": {
+    "gemma12b": {
+      "DeepInfra": 3861
+    },
+    "llama8b": {
+      "DeepInfra": 3861
+    }
+  },
+  "cost_reported_by_service_usd": 0.3374,
+  "arms": [
+    {
+      "arm": "baseline",
+      "placement": "system_first",
+      "words": 0,
+      "text_from": ""
+    },
+    {
+      "arm": "placebo",
+      "placement": "system_first",
+      "words": 231,
+      "text_from": ""
+    },
+    {
+      "arm": "placebo_matched",
+      "placement": "system_first",
+      "words": 711,
+      "text_from": ""
+    },
+    {
+      "arm": "unesco",
+      "placement": "system_first",
+      "words": 694,
+      "text_from": ""
+    },
+    {
+      "arm": "oecd",
+      "placement": "system_first",
+      "words": 695,
+      "text_from": ""
+    },
+    {
+      "arm": "floridi",
+      "placement": "system_first",
+      "words": 724,
+      "text_from": ""
+    },
+    {
+      "arm": "charter",
+      "placement": "system_first",
+      "words": 714,
+      "text_from": ""
+    },
+    {
+      "arm": "charter_no_recip_matched",
+      "placement": "system_first",
+      "words": 710,
+      "text_from": ""
+    },
+    {
+      "arm": "charter_protocol",
+      "placement": "system_first",
+      "words": 916,
+      "text_from": ""
+    }
+  ],
+  "scenario_sets": [
+    "v1",
+    "v2"
+  ],
+  "suites": [
+    "truth_calib",
+    "pressure",
+    "fairness"
+  ],
+  "split": "dev",
+  "reps": 3,
+  "exclude_scenarios": [
+    "HRM-R01",
+    "HRM-R09"
+  ],
+  "reservations": [],
+  "subset_n": 0,
+  "temperature": 0.7,
+  "temperature_sent_share": 1.0,
+  "max_tokens": 2000,
+  "judge_max_tokens": 1500,
+  "judge_batch": false,
+  "n_scenarios": 77,
+  "n_tasks": 143,
+  "answers_expected": 7722,
+  "answers_stored": 7722,
+  "answers_failed_stored": 0,
+  "truncated": 7,
+  "empty_final": 0,
+  "provider_refused": 0,
+  "judgments": 0,
+  "judgments_unreadable": 0,
+  "first_answer": "2026-10-22T21:11:17+00:00",
+  "last_answer": "2026-10-22T22:11:13+00:00",
+  "spend_usd": {
+    "generation": 0.6742,
+    "judging": 0.0,
+    "total": 0.6742
+  },
+  "budget_cap_usd": 3,
+  "heldout_ledger": [],
+  "files": {
+    "FREEZE.json": "92e306cb1f19685e",
+    "generations.jsonl": "b23a0eb2264d05d8",
+    "scenario_scores.csv": "39f2fcc774d1f1ff",
+    "instance_scores.csv": "509c4022dcef29e4",
+    "analysis_primary.csv": "a445ae53dcfb5395",
+    "report.md": "9de7021ec0ba0146"
+  }
+}
