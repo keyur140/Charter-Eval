@@ -47,5 +47,5 @@ length-matched control, ablation, full reporting. These reduce but do not remove
 
 Hypotheses H1-H9, the analysis, the judge-validation gate and the run plan are in `docs/campaign/CAMPAIGN_PLAN.md`,
 `hypotheses.yaml` and `analysis_plan_v2.yaml`, registered on OSF using `docs/campaign/OSF_PREREGISTRATION.md`.
-OSF registration: ____ (date and link). Ethics (labelling): ____ (BREO reference or the reply that none is needed).
+OSF registration: https://osf.io/2thbc (submitted 22 October 2026, approved). Ethics (labelling): ____ (BREO reference or the reply that none is needed).
 

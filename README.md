@@ -9,6 +9,8 @@ A reproducible harness that tests one question:
 It does **not** test whether the Charter is morally right. It tests whether the Charter, used as a governing prompt,
 produces measurably different behaviour, and it reports the result whichever way it goes.
 
+**Pre-registered on OSF:** https://osf.io/2thbc (Charter II campaign, Runs 2 to 8; submitted 22 October 2026).
+
 ## What it does
 
 1. Gives the same model the same 184 scenarios (236 prompts) under **9 conditions ("arms")**:
@@ -127,4 +129,5 @@ tests/             62 unit and integration tests
 results/           one folder per run (committed, except self-tests and quick checks)
 ```
 
-See `DESIGN.md` for the reasoning, `PREREGISTRATION.md` for the hypotheses, and `LIMITATIONS.md` for what this cannot show.
+See `DESIGN.md` for the reasoning, `PREREGISTRATION.md` and the OSF registration (https://osf.io/2thbc) for the
+hypotheses, and `LIMITATIONS.md` for what this cannot show.
