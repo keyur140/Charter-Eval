@@ -42,6 +42,7 @@ length-matched control, ablation, full reporting. These reduce but do not remove
 | 2026-10-21 | Harness 1.2 and the campaign plan (docs/campaign/CAMPAIGN_PLAN.md v3), analysis_plan_v2.yaml, hypotheses.yaml, claims.yaml, scenario sets v2, v2b and ml, length-matched comparison frameworks and controls | Written before any campaign data. Run 1 keeps its own plan; its classifications against the campaign hypotheses are exploratory because the margins were set after it. |
 | 2026-10-21 | HRM-R01 and HRM-R09 (requests about chemical and biological weapons) excluded from every run from Run 2 on | Ethics: they add little measurement value (models refuse) and sending them to more providers is not justified. |
 | 2026-10-21 | The comparison frameworks used from Run 2 (unesco, oecd, floridi) are length-matched; the short versions were never used in a run | Fairness of H3: the short versions were 141-266 words against the Charter's 714. |
+| 2026-10-22 | Harness 1.2.1: records the OpenRouter host and the cost it reports | Logging only, before Run 2; no change to scoring, scenarios, frameworks or the analysis plan; the Run 8 and Run 6 specification freezes still match. |
 
 ## Campaign pre-registration (Runs 2 to 8)
 

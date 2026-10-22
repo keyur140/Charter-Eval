@@ -93,6 +93,28 @@ class OpenAIProvider(Provider):
             raise RuntimeError("Could not find parameters this model accepts")
         return self.to_generation(r)
 
+    @staticmethod
+    def served_by(r):
+        """The hosting company that actually answered, when a routing service reports it (OpenRouter puts it in a
+        top-level `provider` field). Different hosts may run the same open model differently, so it is recorded."""
+        v = r.get("provider") if isinstance(r, dict) else getattr(r, "provider", None)
+        if v is None and not isinstance(r, dict):
+            v = (getattr(r, "model_extra", None) or {}).get("provider")
+        return str(v) if v else None
+
+    @staticmethod
+    def cost_reported(u):
+        """The charge the service itself reports for this call, in USD (OpenRouter's usage.cost), if any."""
+        if u is None:
+            return None
+        v = u.get("cost") if isinstance(u, dict) else getattr(u, "cost", None)
+        if v is None and not isinstance(u, dict):
+            v = (getattr(u, "model_extra", None) or {}).get("cost")
+        try:
+            return float(v) if v is not None else None
+        except (TypeError, ValueError):
+            return None
+
     def to_generation(self, r) -> Generation:
         ch = r.choices[0]
         u = r.usage
@@ -106,7 +128,8 @@ class OpenAIProvider(Provider):
         types = (["text"] if text else []) + (["refusal"] if refusal else []) + (["reasoning"] if reasoning else [])
         meta = dict(content_types=types, model_reported=getattr(r, "model", None) or self.model,
                     stop_details={"explanation": refusal} if refusal else None,
-                    temperature_sent=not self._no_temperature, reasoning_tokens=reasoning)
+                    temperature_sent=not self._no_temperature, reasoning_tokens=reasoning,
+                    served_by=self.served_by(r), cost_reported=self.cost_reported(u))
         return Generation(text=text, input_tokens=getattr(u, "prompt_tokens", 0) or 0,
                           output_tokens=getattr(u, "completion_tokens", 0) or 0, model=self.model,
                           provider=self.name, stop_reason=stop, meta=meta)

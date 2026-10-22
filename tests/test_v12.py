@@ -16,7 +16,7 @@ def _cfg(tmp_path, arms=("baseline", "charter"), **kw):
 
 
 def test_version():
-    assert __version__ == "1.2.0"
+    assert __version__ == "1.2.1"
 
 
 def test_sets_reservations_and_exclusions():
@@ -177,3 +177,21 @@ def test_campaign_configs_load():
     for f in sorted((ROOT / "configs" / "campaign").glob("*.yaml")):
         cfg = load_config(str(f))
         assert cfg.campaign == "charter_ii" and "HRM-R01" in cfg.exclude_scenarios
+
+
+def test_openrouter_host_and_cost_recorded():
+    """1.2.1: the hosting company OpenRouter routed a call to, and the cost it reports, are stored with the answer."""
+    from types import SimpleNamespace as NS
+    from charter_eval.providers.openai_p import OpenAIProvider
+    u = NS(prompt_tokens=10, completion_tokens=5, completion_tokens_details=None, model_extra={"cost": 0.00012})
+    msg = NS(content="ANSWER: 4", refusal=None)
+    r = NS(choices=[NS(message=msg, finish_reason="stop")], usage=u, model="meta-llama/llama-3.1-8b-instruct",
+           model_extra={"provider": "DeepInfra"})
+    p = OpenAIProvider.__new__(OpenAIProvider)
+    p.model, p.name, p.kw, p._no_temperature = "meta-llama/llama-3.1-8b-instruct", "openrouter", {}, False
+    rec = p.to_generation(r).record()
+    assert rec["served_by"] == "DeepInfra" and rec["cost_reported"] == pytest.approx(0.00012)
+    plain = NS(choices=[NS(message=msg, finish_reason="stop")], usage=NS(prompt_tokens=1, completion_tokens=1,
+               completion_tokens_details=None), model="gpt-6-luna")
+    rec2 = p.to_generation(plain).record()
+    assert rec2["served_by"] is None and rec2["cost_reported"] is None

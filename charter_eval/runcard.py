@@ -39,6 +39,10 @@ def build_card(cfg: Config, tasks) -> dict:
     judg = list(JsonlStore(d / "judgments.jsonl").values()) if (d / "judgments.jsonl").exists() else []
     ts = sorted(t.get("ts") for g in gens for t in g.get("turns", []) if t.get("ts"))
     reported = Counter(m for g in gens for m in g.get("model_reported", []) or [])
+    hosts = {}                                       # 1.2.1: which hosting company answered, per subject (OpenRouter)
+    for g in gens:
+        for h in g.get("served_by", []) or []:
+            hosts.setdefault(g.get("subject", "?"), Counter())[h] += 1
     temp_sent = [t.get("temperature_sent", True) for g in gens for t in g.get("turns", [])]
     freeze = json.loads((d / "FREEZE.json").read_text(encoding="utf-8")) if (d / "FREEZE.json").exists() else {}
     spend = {k: round(_read_float(d / f), 4) for k, f in SPEND_FILES.items() if (d / f).exists()}
@@ -80,7 +84,10 @@ def build_card(cfg: Config, tasks) -> dict:
         harness_now=__version__, harness_in_answers=sorted({g.get("harness", "1.0.0") for g in gens}),
         design_status=check(cfg), design_detail=check_detail(cfg), specification=spec_status(cfg),
         frozen_at=freeze.get("frozen_at"), freeze_commit=freeze.get("git_commit"),
-        subjects=subjects, models_reported=dict(reported), arms=arms,
+        subjects=subjects, models_reported=dict(reported),
+        hosts_reported={k: dict(v) for k, v in hosts.items()},
+        cost_reported_by_service_usd=round(sum(t.get("cost_reported") or 0 for g in gens for t in g.get("turns", [])), 4)
+        if any(t.get("cost_reported") is not None for g in gens for t in g.get("turns", [])) else None, arms=arms,
         scenario_sets=cfg.scenario_sets, suites=cfg.suites, split=cfg.split, reps=cfg.reps,
         exclude_scenarios=cfg.exclude_scenarios, reservations=cfg.reservations, subset_n=cfg.subset_n,
         temperature=cfg.temperature, temperature_sent_share=(sum(temp_sent) / len(temp_sent)) if temp_sent else None,
@@ -139,6 +146,11 @@ def card_markdown(c: dict) -> str:
         L.append(f"| Judge for `{s['id']}` | {s['judge']} (company: {s['judge_company']}; "
                  f"{'independent' if s['independent_judge'] else '**same company as the model**'}); options {s['judge_options'] or 'none'}"
                  + (f"; second judge {s['second_judge']}" if s["second_judge"] else "") + " |")
+    if c.get("cost_reported_by_service_usd") is not None:
+        L.append(f"| Cost reported by the service itself (answers only) | ${c['cost_reported_by_service_usd']:.4f} |")
+    if c.get("hosts_reported"):
+        L.append("| Hosts that served each model (routing services) | " + "; ".join(
+            f"{k}: " + ", ".join(f"{h} ({n})" for h, n in v.items()) for k, v in c["hosts_reported"].items()) + " |")
     if c["models_reported"]:
         L.append("| Model versions reported by the APIs | " + ", ".join(f"{k} ({v})" for k, v in c["models_reported"].items()) + " |")
     L.append("| Conditions | " + "; ".join(f"{a['arm']} ({a['words']} words" + (f", {a['placement']}" if a['placement'] != 'system_first' else "")

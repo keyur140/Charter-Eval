@@ -3,6 +3,19 @@
 Each harness version is tagged in git. A run is scored by the version that produced it; re-scoring an earlier
 run with a later version is reported as exploratory (the freeze check does this automatically from 1.1).
 
+## 1.2.1 (2026-10-22)
+
+Logging only, before Run 2. Nothing that affects scoring, scenarios, frameworks, the analysis plan or the hypotheses has
+changed; the specification freezes of Run 8 and Run 6 still match (`spec-check`).
+
+1. **Which host answered.** OpenRouter can route each request for an open model to a different hosting company, which may run
+   the model differently (for example at a different numerical precision). Every answer now records the host OpenRouter reports
+   (`served_by`, per turn and per answer), and the run card lists the hosts per model, so it can be checked that hosts were
+   spread evenly across conditions.
+2. **Cost reported by the service.** Where the service reports its own charge for a call (OpenRouter's `usage.cost`), it is
+   stored per turn (`cost_reported`) and summed in the run card next to the harness's own estimate.
+3. Test `test_openrouter_host_and_cost_recorded` (63 tests).
+
 ## 1.2.0 (2026-10-21)
 
 For the Charter II campaign (Runs 2 to 8). Run 1 is unchanged; its evidence pack uses the scores its own report wrote.

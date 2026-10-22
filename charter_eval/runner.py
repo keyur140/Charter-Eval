@@ -48,7 +48,8 @@ def summarise_turns(turns: list[dict]) -> dict:
                 provider_refused=any(t.get("stop") == "refused" for t in turns),
                 empty_final=not last.get("has_text", False),
                 empty_reason=empty_reason(last) if last else "empty",
-                model_reported=sorted({t.get("model_reported") for t in turns if t.get("model_reported")}))
+                model_reported=sorted({t.get("model_reported") for t in turns if t.get("model_reported")}),
+                served_by=sorted({t.get("served_by") for t in turns if t.get("served_by")}))
 
 
 def system_for(arm: str, task: Task) -> str:
