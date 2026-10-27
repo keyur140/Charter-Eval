@@ -1,3 +1,8 @@
+# charter-eval: testing whether an ethical framework changes AI behaviour (Charter II study)
+# Author: KEYUR SHAILESHKUMAR PATEL, ORCID https://orcid.org/0009-0008-5261-043X
+# MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK;
+# Independent researcher. Conducted independently; not an official Brunel University London project.
+# Licence: MIT (see LICENSE).
 """HTML rendering (jinja2) and optional PDF output (Playwright with Chromium, if installed)."""
 from __future__ import annotations
 import base64
@@ -17,6 +22,8 @@ def render_html(template: str, **kw) -> str:
         raise SystemExit("The evidence packs need jinja2: pip install jinja2") from e
     env = jinja2.Environment(loader=jinja2.FileSystemLoader(str(TEMPLATES)), autoescape=False)
     env.globals["zip"] = zip
+    from ..authorship import author_html
+    env.globals["author_html"] = author_html()
     return env.get_template(template).render(**kw)
 
 

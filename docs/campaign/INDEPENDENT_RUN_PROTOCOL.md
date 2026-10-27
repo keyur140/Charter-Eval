@@ -1,5 +1,7 @@
 # Independent reproduction of Run 8 (Run 8R)
 
+**Author:** KEYUR SHAILESHKUMAR PATEL, ORCID https://orcid.org/0009-0008-5261-043X. MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; Independent researcher. *Conducted independently; not an official Brunel University London project.*
+
 **Purpose.** To show that the confirmatory result does not depend on the author's computer, keys or handling. A second person, such as a classmate, runs the frozen Run 8 design on their own computer, from the public repository, without help beyond this protocol.
 
 **What counts as success, fixed in advance.** Two conditions:

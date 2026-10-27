@@ -1,3 +1,8 @@
+# charter-eval: testing whether an ethical framework changes AI behaviour (Charter II study)
+# Author: KEYUR SHAILESHKUMAR PATEL, ORCID https://orcid.org/0009-0008-5261-043X
+# MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK;
+# Independent researcher. Conducted independently; not an official Brunel University London project.
+# Licence: MIT (see LICENSE).
 """The run card (harness 1.2): a one-page, automatically written record of what a run was and how it went.
 
 It is built only from the frozen config and the stored per-answer records, never typed by hand, so it cannot drift
@@ -10,6 +15,7 @@ import json
 from collections import Counter
 from pathlib import Path
 from . import __version__
+from .authorship import AUTHOR, author_line
 from .config import ROOT, Config, company_of, framework_spec
 from .store import JsonlStore
 
@@ -77,7 +83,7 @@ def build_card(cfg: Config, tasks) -> dict:
     errors = sum(1 for g in gens if g.get("error"))
     files = {f: _sha(d / f)[:16] for f in EVIDENCE_FILES if (d / f).exists()}
     card = dict(
-        run_name=cfg.run_name, run_label=cfg.run_label, run_number=cfg.run_number, campaign=cfg.campaign,
+        author=AUTHOR, run_name=cfg.run_name, run_label=cfg.run_label, run_number=cfg.run_number, campaign=cfg.campaign,
         confirmatory=cfg.confirmatory, notes=cfg.notes, config=cfg_rel,
         config_sha256=_sha(ROOT / cfg_rel)[:16] if cfg_rel and (ROOT / cfg_rel).is_file() else None,
         written=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
@@ -130,7 +136,7 @@ def _pct(a, b):
 
 
 def card_markdown(c: dict) -> str:
-    L = [f"# Run card: {c['run_label'] or c['run_name']}\n",
+    L = [f"# Run card: {c['run_label'] or c['run_name']}\n", author_line() + "\n",
          f"Written automatically by harness {c['harness_now']} on {c['written'][:10]} from the frozen config and the stored "
          "answers. Do not edit by hand; run `python -m charter_eval runcard -c <config>` again instead.\n",
          "| Item | Value |", "|---|---|",

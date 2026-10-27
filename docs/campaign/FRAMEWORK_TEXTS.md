@@ -1,5 +1,7 @@
 # Framework texts: sources, lengths and checks
 
+**Author:** KEYUR SHAILESHKUMAR PATEL, ORCID https://orcid.org/0009-0008-5261-043X. MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; Independent researcher. *Conducted independently; not an official Brunel University London project.*
+
 Every condition's text is in `frameworks/`. Word counts are of the text the model receives. The Charter has 714 words; comparison texts are matched within 5% and controls within 2% (checked by `tests/test_v12.py`).
 
 | Condition | Words | What it is | Source |

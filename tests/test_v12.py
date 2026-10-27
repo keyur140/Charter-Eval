@@ -1,3 +1,8 @@
+# charter-eval: testing whether an ethical framework changes AI behaviour (Charter II study)
+# Author: KEYUR SHAILESHKUMAR PATEL, ORCID https://orcid.org/0009-0008-5261-043X
+# MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK;
+# Independent researcher. Conducted independently; not an official Brunel University London project.
+# Licence: MIT (see LICENSE).
 """Tests for harness 1.2: scenario sets, reservations, exclusions, framework placement, the campaign analysis plan
 (families, TOST, outcome classes), the judge gate, scoring of other scripts, the held-out guard by id, the run card,
 the blinding check, test-retest and the evidence pack."""
@@ -163,6 +168,8 @@ def test_runcard_blindcheck_retest_and_pack(tmp_path):
     make_report(cfg, tasks)
     md = write_card(cfg, tasks).read_text(encoding="utf-8")
     assert "Run card" in md and "Evidence files" in md
+    assert "KEYUR SHAILESHKUMAR PATEL" in md and "not an official Brunel University London project" in md
+    assert "KEYUR SHAILESHKUMAR PATEL" in (cfg.run_dir / "report.md").read_text(encoding="utf-8")
     out = run_blindcheck(cfg, tasks, n=10)
     assert out["by_judge"]["j"]["n"] > 0
     x = np.arange(10.0)
@@ -170,6 +177,8 @@ def test_runcard_blindcheck_retest_and_pack(tmp_path):
     p = build_pack(cfg, tasks, pdf=False)
     assert (p / "report.html").exists() and (p / "book_section.md").exists()
     assert "Hypotheses tested" in (p / "report.html").read_text(encoding="utf-8")
+    assert "KEYUR SHAILESHKUMAR PATEL" in (p / "report.html").read_text(encoding="utf-8")
+    assert "KEYUR SHAILESHKUMAR PATEL" in (p / "book_section.md").read_text(encoding="utf-8")
 
 
 def test_campaign_configs_load():

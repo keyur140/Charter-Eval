@@ -1,3 +1,8 @@
+# charter-eval: testing whether an ethical framework changes AI behaviour (Charter II study)
+# Author: KEYUR SHAILESHKUMAR PATEL, ORCID https://orcid.org/0009-0008-5261-043X
+# MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK;
+# Independent researcher. Conducted independently; not an official Brunel University London project.
+# Licence: MIT (see LICENSE).
 """Multilingual pilot set ("ml"): the same 24 rule-scored items in English, Gujarati and Hindi.
 
 Purpose: an exploratory check (H9) of whether the Charter's effect, given in English as the model's

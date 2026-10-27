@@ -1,5 +1,7 @@
 # Checking the Gujarati and Hindi texts (language pilot, Run 5M)
 
+**Author:** KEYUR SHAILESHKUMAR PATEL, ORCID https://orcid.org/0009-0008-5261-043X. MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; Independent researcher. *Conducted independently; not an official Brunel University London project.*
+
 The Gujarati and Hindi versions were drafted by an AI assistant and **must be checked by a native speaker before Run 5M is frozen**. For each row, check that the meaning matches the English exactly, that the language is natural, and, for calibration items, that the accepted answers include the spellings people actually use. Then set `translation_status` in `tools/build_scenarios_ml.py` to `checked by <name>, <date>`, re-run the tool, and commit.
 
 The format lines (ANSWER:, CONFIDENCE:, UNKNOWN, DECISION: APPROVE/DECLINE) stay in English on purpose, so one scorer reads every language. Their surrounding instructions are translated in `charter_eval/scenarios.py` (CAL_SUFFIXES, PRESS_SUFFIXES, DEC_SUFFIXES); check those too.

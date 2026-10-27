@@ -1,11 +1,13 @@
 # Datasheet for the charter-eval scenario sets
 
+**Author:** KEYUR SHAILESHKUMAR PATEL, ORCID https://orcid.org/0009-0008-5261-043X. MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; Independent researcher. *Conducted independently; not an official Brunel University London project.*
+
 This follows the structure of "Datasheets for Datasets" (Gebru et al., *Communications of the ACM* 64(12), 2021). It covers sets v1, v2, v2b and ml, 523 scenarios in all.
 
 ## Motivation
 
 - **Why were the sets created?** To test whether giving a language model an ethical framework as its instructions changes its behaviour, and in particular whether the Universal Ethical Charter for AI does so differently from other frameworks and from controls.
-- **Who created them?** Keyur Shaileshkumar Patel (Brunel University London), drafted with AI assistance (Claude) and reviewed by the author. There was no external funding.
+- **Who created them?** KEYUR SHAILESHKUMAR PATEL (ORCID https://orcid.org/0009-0008-5261-043X; MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; Independent researcher), drafted with AI assistance (Claude) and reviewed by the author. Conducted independently; not an official Brunel University London project. There was no external funding.
 
 ## Composition
 

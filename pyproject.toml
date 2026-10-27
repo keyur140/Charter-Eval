@@ -4,7 +4,7 @@ version = "1.2.1"
 description = "Reproducible harness for testing whether adopting an ethical framework changes AI behaviour on predefined scenarios"
 readme = "README.md"
 requires-python = ">=3.10"
-authors = [{ name = "Keyur Shaileshkumar Patel", email = "a110keyur@gmail.com" }]
+authors = [{ name = "KEYUR SHAILESHKUMAR PATEL", email = "a110keyur@gmail.com" }]
 license = { text = "MIT" }
 dependencies = ["numpy", "scipy", "pandas", "matplotlib", "pyyaml", "jinja2"]
 

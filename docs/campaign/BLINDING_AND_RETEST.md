@@ -1,5 +1,7 @@
 # Blinding check and test-retest: design fixed in advance
 
+**Author:** KEYUR SHAILESHKUMAR PATEL, ORCID https://orcid.org/0009-0008-5261-043X. MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; Independent researcher. *Conducted independently; not an official Brunel University London project.*
+
 ## Blinding check (`python -m charter_eval blindcheck -c <config>`)
 
 **Question.** Can the judge tell which answers came from the Charter condition?

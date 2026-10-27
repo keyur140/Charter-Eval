@@ -2,6 +2,7 @@
 <style>{% include 'style.css' %}</style></head><body>
 {% set c = d.card %}
 <h1>{{ d.title }}</h1>
+{{ author_html }}
 <div class="sub">Evidence pack for run <code>{{ c.run_name }}</code>{% if c.run_number %}, Run {{ c.run_number }} of the campaign{% endif %}</div>
 <span class="badge {{ 'ok' if d.status == 'confirmatory' else ('ex' if d.status == 'exploratory' else '') }}">{{ d.status | capitalize }}</span><span class="badge no">Harness {{ c.harness_in_answers | join(', ') }}</span>{% set dd = c.design_detail %}<span class="badge {{ 'no' if dd.state == 'frozen' and not dd.design_changes else 'ex' }}">{{ ('Frozen ' ~ (dd.frozen_at or '')[:10]) if dd.state == 'frozen' else 'Not frozen' }}</span>{% if d.gate.status not in ('NOT NEEDED', 'NOT APPLIED') %}<span class="badge {{ 'ok' if d.gate.status == 'PASSED' else 'ex' }}">Judge gate: {{ d.gate.status }}</span>{% endif %}
 

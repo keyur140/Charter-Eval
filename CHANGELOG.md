@@ -3,6 +3,21 @@
 Each harness version is tagged in git. A run is scored by the version that produced it; re-scoring an earlier
 run with a later version is reported as exploratory (the freeze check does this automatically from 1.1).
 
+## Unreleased: authorship metadata (2026-10-27)
+
+Metadata only. Nothing that affects how the harness runs, scores or analyses has changed, and the version number stays
+1.2.1 so that the freeze checks of finished runs are unaffected.
+
+- Author block (KEYUR SHAILESHKUMAR PATEL, ORCID, affiliations, and the note "Conducted independently; not an official
+  Brunel University London project.") added to `CITATION.cff`, `LICENSE`, `pyproject.toml`, the README (new "Author",
+  "How to cite" and "Why this study matters" sections), `PREREGISTRATION.md` (author line only), `RESULTS.md` and the
+  documents in `docs/campaign/`.
+- Comment headers added to the code files. Not added to the files fingerprinted by the Run 8 and Run 6 specification
+  freezes (`scoring.py`, `judge.py`, `scenarios.py`, scenario and framework files, analysis plan, hypotheses, configs),
+  so `spec-check` still matches.
+- New module `charter_eval/authorship.py`: from now on every `report.md`, `RUN_CARD.md`, `run_card.json` (field
+  `author`), evidence pack and campaign report carries the author block. Reports of finished runs are not edited.
+
 ## 1.2.1 (2026-10-22)
 
 Logging only, before Run 2. Nothing that affects scoring, scenarios, frameworks, the analysis plan or the hypotheses has

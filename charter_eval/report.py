@@ -1,3 +1,8 @@
+# charter-eval: testing whether an ethical framework changes AI behaviour (Charter II study)
+# Author: KEYUR SHAILESHKUMAR PATEL, ORCID https://orcid.org/0009-0008-5261-043X
+# MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK;
+# Independent researcher. Conducted independently; not an official Brunel University London project.
+# Licence: MIT (see LICENSE).
 from __future__ import annotations
 import datetime
 import json
@@ -9,6 +14,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from .analysis import run_analysis
 from . import __version__
+from .authorship import author_line
 from .config import Config, company_of
 from .prereg import check
 from .scenarios import Task
@@ -191,6 +197,7 @@ def make_report(cfg: Config, tasks: list[Task], out_dir=None, title_note: str = 
     human = json.loads(ha.read_text(encoding="utf-8")) if ha.exists() else None
     L = []
     L.append(f"# charter-eval report: {cfg.run_name}{title_note}\n")
+    L.append(author_line() + "\n")
     L.append(f"Generated {datetime.datetime.now().strftime('%Y-%m-%d %H:%M')}.  \n**Design status:** {status}  \n"
              f"**Models tested:** " + ", ".join(f"{s.id} ({s.provider}:{s.model})" for s in cfg.subjects) + "  \n"
              "**Judges:** " + _judges_line(cfg) + "  \n"

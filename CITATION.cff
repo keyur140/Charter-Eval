@@ -1,11 +1,26 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it."
+message: >-
+  If you use this software, please cite it as below. Conducted independently;
+  not an official Brunel University London project.
 title: "charter-eval: a harness for testing whether an ethical framework changes AI behaviour"
 version: 1.2.1
 date-released: 2026-10-21
 authors:
-  - family-names: Patel
-    given-names: Keyur Shaileshkumar
+  - given-names: "KEYUR SHAILESHKUMAR"
+    family-names: "PATEL"
     orcid: "https://orcid.org/0009-0008-5261-043X"
     email: a110keyur@gmail.com
+    affiliation: >-
+      MSc Artificial Intelligence student, Department of Computer Science,
+      Brunel University London, UK; Independent researcher
 license: MIT
+keywords:
+  - AI ethics
+  - large language models
+  - evaluation
+  - pre-registration
+  - Universal Ethical Charter for AI
+identifiers:
+  - type: url
+    value: "https://osf.io/2thbc"
+    description: "Pre-registration of the Charter II campaign (OSF)"

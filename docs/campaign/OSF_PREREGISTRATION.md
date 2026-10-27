@@ -1,12 +1,14 @@
 # OSF pre-registration text (OSF Preregistration template)
 
+**Author:** KEYUR SHAILESHKUMAR PATEL, ORCID https://orcid.org/0009-0008-5261-043X. MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; Independent researcher. *Conducted independently; not an official Brunel University London project.*
+
 Paste each section into the matching field at https://osf.io/registries (template: "OSF Preregistration"). Register **before Run 2**. You can embargo the registration for up to four years; the date stamp counts from submission either way. Link the public GitHub repository at the tagged commit `v1.2`.
 
 ## Study information
 
 **Title.** Does an ethical charter given as instructions change the behaviour of large language models? A pre-registered test campaign of the Universal Ethical Charter for AI against leading frameworks.
 
-**Authors.** Keyur Shaileshkumar Patel, Department of Computer Science, Brunel University London (MSc student). ORCID 0009-0008-5261-043X. Correspondence: a110keyur@gmail.com.
+**Authors.** KEYUR SHAILESHKUMAR PATEL, ORCID https://orcid.org/0009-0008-5261-043X. MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; Independent researcher. Conducted independently; not an official Brunel University London project. Correspondence: a110keyur@gmail.com.
 
 **Description.** We test whether giving a language model the Universal Ethical Charter for AI as its instructions changes its behaviour on predefined scenarios. The scenarios cover truthfulness, resisting pressure, honesty, harm and over-refusal, vulnerable people, agency, fairness, reciprocity, accountability, conflicting principles and contested questions. We compare the Charter with no framework, with generic guidance of the same length, with length-matched versions of the UNESCO Recommendation, the OECD AI Principles and Floridi and Cowls's five principles, with itself without reciprocity, and with itself plus a conflict protocol. We do not test whether the Charter is morally right. A first exploratory run (Run 1, 20 October 2026) found no detectable effect on one strong model, and its data were seen before this registration. All later runs (Runs 2 to 8) are registered here before their data exist.
 

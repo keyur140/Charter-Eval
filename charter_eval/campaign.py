@@ -1,3 +1,8 @@
+# charter-eval: testing whether an ethical framework changes AI behaviour (Charter II study)
+# Author: KEYUR SHAILESHKUMAR PATEL, ORCID https://orcid.org/0009-0008-5261-043X
+# MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK;
+# Independent researcher. Conducted independently; not an official Brunel University London project.
+# Licence: MIT (see LICENSE).
 """The campaign manifest (harness 1.2): which runs make up the campaign, in what order, and what each one is for.
 
   python -m charter_eval campaign -m campaign/campaign.yaml     status of every run: planned, frozen, run, reported

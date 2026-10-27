@@ -1,3 +1,8 @@
+# charter-eval: testing whether an ethical framework changes AI behaviour (Charter II study)
+# Author: KEYUR SHAILESHKUMAR PATEL, ORCID https://orcid.org/0009-0008-5261-043X
+# MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK;
+# Independent researcher. Conducted independently; not an official Brunel University London project.
+# Licence: MIT (see LICENSE).
 """The campaign report (harness 1.2): every run in one structured report, the verdict on each hypothesis from the
 run that settles it, the claims ledger, the cross-run comparisons and the checks.
 
@@ -207,7 +212,8 @@ def build_campaign(manifest, out_dir=None, pdf=True) -> Path:
 
 
 def book_section(d, figs) -> str:
-    L = [f"## {d['title']}", "", "| Hypothesis | Settled by | Verdict |", "|---|---|---|"]
+    from ..authorship import author_line
+    L = [f"## {d['title']}", "", author_line(), "", "| Hypothesis | Settled by | Verdict |", "|---|---|---|"]
     for h in d["hyp"]:
         L.append(f"| **{h['id']}** {h['statement']} | {h['settled_label']} | {h['verdict']} |")
     L += ["", "### Claims ledger", "", "| Claim | Status | What the book may say |", "|---|---|---|"]

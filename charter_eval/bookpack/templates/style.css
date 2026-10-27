@@ -18,3 +18,5 @@ tr:nth-child(even) td{background:var(--tint)}
 .small{font-size:8pt;color:var(--muted)}
 ul{margin:3pt 0 6pt 16pt;padding:0} li{margin:1.5pt 0}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.author{background:#f3f5f8;border-left:3px solid #1f3a5f;padding:6px 10px;font-size:0.85em;margin:6px 0 12px}

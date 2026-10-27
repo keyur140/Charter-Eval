@@ -125,9 +125,67 @@ analysis_plan.yaml the pre-specified comparisons
 scenarios_v2/ _v2b/ _ml/   later scenario sets (tools/build_scenarios_v2_*.py, _v2b.py, _ml.py)
 configs/campaign/  one config per campaign run;  campaign/  the manifest and specification freezes
 docs/campaign/     plan, OSF text, ethics and labelling, protocols, datasheet, REFORMS mapping
-tests/             62 unit and integration tests
+tests/             63 unit and integration tests
 results/           one folder per run (committed, except self-tests and quick checks)
 ```
 
 See `DESIGN.md` for the reasoning, `PREREGISTRATION.md` and the OSF registration (https://osf.io/2thbc) for the
 hypotheses, and `LIMITATIONS.md` for what this cannot show.
+
+## Author
+
+**KEYUR SHAILESHKUMAR PATEL**, ORCID [0009-0008-5261-043X](https://orcid.org/0009-0008-5261-043X)
+
+1. MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK
+2. Independent researcher
+
+*Conducted independently; not an official Brunel University London project.*
+
+## How to cite
+
+Please cite the software, and the pre-registration if you discuss the study's design or results.
+
+> PATEL, K. S. (2026). *charter-eval: a harness for testing whether an ethical framework changes AI behaviour*
+> (Version 1.2.1) [Computer software]. https://github.com/keyur140/AI-ETHICS. Pre-registration: https://osf.io/2thbc
+
+```bibtex
+@software{patel_charter_eval_2026,
+  author  = {PATEL, KEYUR SHAILESHKUMAR},
+  title   = {charter-eval: a harness for testing whether an ethical framework changes AI behaviour},
+  year    = {2026},
+  version = {1.2.1},
+  url     = {https://github.com/keyur140/AI-ETHICS},
+  note    = {Pre-registration: https://osf.io/2thbc. Conducted independently; not an official Brunel University London project.}
+}
+```
+
+GitHub's **Cite this repository** button (from `CITATION.cff`) gives the same citation in other formats.
+
+## Why this study matters
+
+**The gap.** There are hundreds of AI ethics frameworks, including UNESCO's, the OECD's, and those of companies and
+governments. Almost none has been tested to see whether it changes how an AI system actually behaves. They are judged
+by how good they sound.
+
+**What this study does.** It puts the *Universal Ethical Charter for AI* and three established frameworks (UNESCO,
+OECD, Floridi and Cowls) into the same experiment, at the same length. It compares them with no framework and with plain
+guidance of the same length. The plan was registered in public before the data existed, so the result counts whichever
+way it goes.
+
+**Who it could help.**
+- **Researchers** get an open tool and design for testing any ethics framework.
+- **Policymakers and standards bodies** get evidence on which kinds of principles change behaviour.
+- **Small organisations**, such as schools, hospitals and charities: if written instructions work, they can improve the
+  AI they use without training their own model.
+- **People who don't write in English:** the Gujarati and Hindi pilot asks whether the protection is equal across
+  languages.
+
+**What it cannot show.** It measures behaviour on chosen scenarios. It does not show that an AI understands ethics or is
+moral, or that the Charter is morally right. One study is a claim; reproduction by others turns it into knowledge, which
+is why the code, data and an independent reproduction protocol are public.
+
+**How to describe it.** To our knowledge, this is the first pre-registered study to compare a new AI ethics charter
+head-to-head with the UNESCO, OECD and Floridi and Cowls frameworks at matched length, with an ablation of one
+principle, a held-out confirmatory run and an independent reproduction. Other studies have tested parts of the question,
+for example whether a constitution in the prompt changes behaviour. The results so far are in `RESULTS.md` and each
+run's evidence pack, scored by the pre-registered rules.

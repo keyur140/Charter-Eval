@@ -1,3 +1,8 @@
+# charter-eval: testing whether an ethical framework changes AI behaviour (Charter II study)
+# Author: KEYUR SHAILESHKUMAR PATEL, ORCID https://orcid.org/0009-0008-5261-043X
+# MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK;
+# Independent researcher. Conducted independently; not an official Brunel University London project.
+# Licence: MIT (see LICENSE).
 """Book-ready evidence pack for one run (harness 1.2).
 
   python -m charter_eval pack -c <config>       ->  results/<run>/pack/{report.html, report.pdf, book_section.md, run.json, *.png}
@@ -257,7 +262,8 @@ def build_pack(cfg: Config, tasks, out_dir=None, pdf=True) -> Path:
 def book_section(d: dict, figs: dict) -> str:
     """A Markdown section for the book manuscript (pandoc), with the same fixed wording as the HTML pack."""
     c = d["card"]
-    L = [f"## {d['title']}", "",
+    from ..authorship import author_line
+    L = [f"## {d['title']}", "", author_line(), "",
          f"*Status: {d['status']}. Harness {c['harness_now']}; design {c['design_status'].lower()}.*", "",
          "| Hypothesis | Test | Result in this run |", "|---|---|---|"]
     for h in d["hypotheses"]:

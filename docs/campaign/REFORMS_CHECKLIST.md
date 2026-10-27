@@ -1,5 +1,7 @@
 # REFORMS checklist: where this study answers each module
 
+**Author:** KEYUR SHAILESHKUMAR PATEL, ORCID https://orcid.org/0009-0008-5261-043X. MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; Independent researcher. *Conducted independently; not an official Brunel University London project.*
+
 REFORMS (Kapoor et al., "REFORMS: Consensus-based Recommendations for Machine-learning-based Science", *Science Advances* 10, 2024) has 32 items in 8 modules. The official item-by-item template is at https://reforms.cs.princeton.edu/checklist.docx. **Fill in that template before submitting a paper, using the pointers below.** This file maps each module to where the study deals with it. The item-level wording could not be retrieved while this was drafted, so the item numbers are left for the template.
 
 This study uses machine learning differently from most REFORMS studies: it *evaluates* existing models under different instructions and trains nothing. Items about training, tuning or feature engineering are therefore marked "not applicable" with the reason.

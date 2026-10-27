@@ -1,5 +1,7 @@
 # Ethics, and the human labelling
 
+**Author:** KEYUR SHAILESHKUMAR PATEL, ORCID https://orcid.org/0009-0008-5261-043X. MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; Independent researcher. *Conducted independently; not an official Brunel University London project.*
+
 ## 1. Do we need ethical approval?
 
 The model runs involve no people. **The human labelling does.** Two people will read model answers and score them, and their judgements become research data. At most universities that makes them research participants, even if they are classmates or volunteers.

@@ -1,3 +1,8 @@
+# charter-eval: testing whether an ethical framework changes AI behaviour (Charter II study)
+# Author: KEYUR SHAILESHKUMAR PATEL, ORCID https://orcid.org/0009-0008-5261-043X
+# MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK;
+# Independent researcher. Conducted independently; not an official Brunel University London project.
+# Licence: MIT (see LICENSE).
 """Copy the headline results of one run into RESULTS.md (tracked in git), so every run is kept in one place.
 
 Usage: python tools/record_run.py configs/claude_small.yaml [--note "free text"]
@@ -14,7 +19,10 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from charter_eval.config import load_config  # noqa: E402
 
-HEADER = ("# Results log\n\nOne entry per run, newest first. Each entry is copied from that run's `results/<run>/report.md` "
+HEADER = ("# Results log\n\n"
+          "Author: KEYUR SHAILESHKUMAR PATEL (ORCID https://orcid.org/0009-0008-5261-043X); MSc Artificial Intelligence "
+          "student, Department of Computer Science, Brunel University London, UK; Independent researcher. "
+          "Conducted independently; not an official Brunel University London project.\n\nOne entry per run, newest first. Each entry is copied from that run's `results/<run>/report.md` "
           "by `tools/record_run.py`; the full outputs stay in `results/<run>/` (not in git).\n\n")
 
 
