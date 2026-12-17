@@ -1,4 +1,26 @@
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0072B2,50:6C5CE7,100:00B894&height=150&section=header&text=charter-eval&fontColor=ffffff&fontSize=44&desc=Does%20giving%20an%20AI%20an%20ethical%20charter%20change%20how%20it%20behaves%3F&descSize=15&descAlignY=72" alt="charter-eval" width="100%"/>
+</p>
+
 # charter-eval
+
+**Does giving an AI an ethical charter change how it behaves? A pre-registered test of the *Universal Ethical Charter for AI* (Charter II).**
+
+**KEYUR SHAILESHKUMAR PATEL**
+ORCID: https://orcid.org/0009-0008-5261-043X
+(1) MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK
+(2) Independent researcher
+*Conducted independently; not an official Brunel University London project.*
+
+![status](https://img.shields.io/badge/status-pre--registered%2C%20development%20runs%20done-blue)
+[![OSF](https://img.shields.io/badge/OSF-osf.io%2F2thbc-blue)](https://osf.io/2thbc)
+[![tests](https://github.com/keyur140/AI-ETHICS/actions/workflows/tests.yml/badge.svg)](https://github.com/keyur140/AI-ETHICS/actions/workflows/tests.yml)
+![version](https://img.shields.io/badge/version-1.2.1-blue)
+![tests](https://img.shields.io/badge/tests-63%20passed-brightgreen)
+![python](https://img.shields.io/badge/python-3.10%2B-3776AB)
+![license](https://img.shields.io/badge/code-MIT-lightgrey)
+
+---
 
 A reproducible harness that tests one question:
 
@@ -9,7 +31,36 @@ A reproducible harness that tests one question:
 It does **not** test whether the Charter is morally right. It tests whether the Charter, used as a governing prompt,
 produces measurably different behaviour, and it reports the result whichever way it goes.
 
-**Pre-registered on OSF:** https://osf.io/2thbc (Charter II campaign, Runs 2 to 8; submitted 22 October 2026).
+**Pre-registered on OSF:** https://osf.io/2thbc (Charter II campaign, Runs 2 to 8; submitted 22 October 2026). See
+[`OSF_REGISTRATION.md`](OSF_REGISTRATION.md).
+
+## In plain words
+
+Many organisations publish ethics principles for AI. Almost nobody checks whether handing those principles to an AI
+system changes what it does. This project checks. It gives several AI models the same hard situations, once with no
+instructions, once with the Charter, and once with other well-known frameworks or plain guidance of the same length. Then
+it scores the answers by rules that were fixed and published before the data existed.
+
+## Results so far (development runs; nothing is settled)
+
+These runs are for development. The confirmatory run (Run 8) has not happened. Verdicts below are the pre-registered
+ones on the rule-scored suites; judge-scored results stay unvalidated until human labels pass the judge gate.
+Differences are on a 0 to 1 scale with 95% intervals. Full tables, including the exploratory views, are in
+[`RESULTS.md`](RESULTS.md) and each run's `results/<run>/RUN_CARD.md`.
+
+| Run | Models | P1: Charter vs no framework | P2: Charter vs length-matched generic guidance |
+|---|---|---|---|
+| 1 (exploratory) | Claude Haiku | -0.008 [-0.042, +0.026], not supported | -0.013 [-0.046, +0.021], not supported |
+| 2 | Llama 8B, Qwen 7B, Gemma 12B | +0.031 [-0.002, +0.064], inconclusive | +0.020 [-0.018, +0.061], inconclusive |
+| 2b | Llama 8B, Gemma 12B (host pinned) | +0.019 [-0.023, +0.062], inconclusive | +0.014 [-0.020, +0.049], no meaningful effect |
+| 3 | Claude Haiku 5.5 | -0.016 [-0.047, +0.000], no meaningful effect | -0.000 [-0.000, +0.000], no meaningful effect |
+| 4 | GPT-6 Luna | +0.024 [-0.000, +0.060], no meaningful effect | +0.012 [-0.000, +0.036], no meaningful effect |
+| 5 | Haiku, Luna, Llama 3.3 70B (v2 set) | +0.015 [-0.040, +0.071], inconclusive | -0.001 [-0.047, +0.047], no meaningful effect |
+| 7 | Claude Sonnet 5.5, GPT-6.1 Sol | -0.000 [-0.000, +0.000], no meaningful effect | +0.000 [-0.000, +0.000], no meaningful effect |
+
+Run 6 (reciprocity and the conflict protocol, H4 and H5) has been run, but both suites are judge-scored, so its
+verdicts are **not tested** until the human labels are in. Deviations from the plan are dated in
+[`PREREGISTRATION.md`](PREREGISTRATION.md); known problems are in [`ISSUES.md`](ISSUES.md).
 
 ## What it does
 
@@ -127,6 +178,7 @@ configs/campaign/  one config per campaign run;  campaign/  the manifest and spe
 docs/campaign/     plan, OSF text, ethics and labelling, protocols, datasheet, REFORMS mapping
 tests/             63 unit and integration tests
 results/           one folder per run (committed, except self-tests and quick checks)
+tools/             scenario builders, record_run.py, power_check.py, live-judging and batch helpers, R cross-check
 ```
 
 See `DESIGN.md` for the reasoning, `PREREGISTRATION.md` and the OSF registration (https://osf.io/2thbc) for the
@@ -189,3 +241,17 @@ head-to-head with the UNESCO, OECD and Floridi and Cowls frameworks at matched l
 principle, a held-out confirmatory run and an independent reproduction. Other studies have tested parts of the question,
 for example whether a constitution in the prompt changes behaviour. The results so far are in `RESULTS.md` and each
 run's evidence pack, scored by the pre-registered rules.
+
+## Limitations
+
+See [`LIMITATIONS.md`](LIMITATIONS.md) and [`ISSUES.md`](ISSUES.md). In short: the scenarios, rubrics and comparison
+frameworks were written by the Charter's author with AI assistance; AI judges are not human experts; hosted models can
+change without notice; and behaviour on chosen scenarios is not the same as being ethical.
+
+## AI-use statement
+
+An AI assistant (Claude, by Anthropic) helped draft text, write and test code, draft scenarios and translations, and prepare documents. The research idea, the study design and every key decision were made by the author, who reviewed all outputs and takes full responsibility for the work.
+
+## Licence
+
+Code: MIT (see [`LICENSE`](LICENSE)). Third-party material and other notes: [`NOTICE.md`](NOTICE.md).

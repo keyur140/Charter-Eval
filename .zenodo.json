@@ -1,0 +1,31 @@
+{
+  "title": "charter-eval: a harness for testing whether an ethical framework changes AI behaviour",
+  "upload_type": "software",
+  "version": "1.2.1",
+  "description": "<p>Open research software for a pre-registered test of whether giving large language models an ethical framework as system instructions changes their behaviour. It compares the Universal Ethical Charter for AI with no framework, length-matched generic guidance, and length-matched paraphrases of the UNESCO, OECD and Floridi and Cowls frameworks.</p><p>Pre-registration: https://osf.io/2thbc. How to reproduce: REPRODUCE.md.</p><p>Conducted independently; not an official Brunel University London project.</p><p>Use of AI assistance: An AI assistant (Claude, by Anthropic) helped draft text, write and test code, draft scenarios and translations, and prepare documents. The research idea, the study design and every key decision were made by the author, who reviewed all outputs and takes full responsibility for the work.</p>",
+  "creators": [
+    {
+      "name": "PATEL, KEYUR SHAILESHKUMAR",
+      "orcid": "0009-0008-5261-043X",
+      "affiliation": "MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK; Independent researcher"
+    }
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "AI ethics",
+    "large language models",
+    "evaluation",
+    "pre-registration",
+    "Universal Ethical Charter for AI",
+    "reproducibility",
+    "open science"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://osf.io/2thbc",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
