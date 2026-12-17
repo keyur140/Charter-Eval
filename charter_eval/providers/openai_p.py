@@ -79,14 +79,16 @@ class OpenAIProvider(Provider):
             except (o.RateLimitError, o.APIConnectionError, o.APITimeoutError) as e:
                 raise RetryableError(str(e)) from e
             except o.BadRequestError as e:
+                # Decide by what this request sent, not by the shared flags: with concurrent threads another
+                # thread may already have set a flag after this request was built (race fixed 2026-12-17).
                 s = str(e)
-                if "max_completion_tokens" in s and not self._use_completion_tokens:
+                if "max_completion_tokens" in s and "max_tokens" in kwargs:
                     self._use_completion_tokens = True
                     continue
-                if "temperature" in s and not self._no_temperature:
+                if "temperature" in s and "temperature" in kwargs:
                     self._no_temperature = True
                     continue
-                if "seed" in s and not self._no_seed:
+                if "seed" in s and "seed" in kwargs:
                     self._no_seed = True
                     continue
                 raise
