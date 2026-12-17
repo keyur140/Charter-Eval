@@ -1,0 +1,168 @@
+{
+  "author": {
+    "name": "KEYUR SHAILESHKUMAR PATEL",
+    "orcid": "https://orcid.org/0009-0008-5261-043X",
+    "affiliations": [
+      "MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK",
+      "Independent researcher"
+    ],
+    "note": "Conducted independently; not an official Brunel University London project."
+  },
+  "run_name": "charter_ii_run3_haiku",
+  "run_label": "Run 3: Claude Haiku 5.5, v1 development set, nine conditions",
+  "run_number": 3,
+  "campaign": "charter_ii",
+  "confirmatory": false,
+  "notes": "",
+  "config": "configs/campaign/run3_haiku.yaml",
+  "config_sha256": "c993a0a5ed9b439e",
+  "written": "2026-12-17T21:55:13+00:00",
+  "harness_now": "1.2.1",
+  "harness_in_answers": [
+    "1.2.1"
+  ],
+  "design_status": "FROZEN, design unchanged since 2026-12-17",
+  "design_detail": {
+    "state": "frozen",
+    "frozen_at": "2026-12-17T20:04:54.343992+00:00",
+    "git_commit": "906600e71a5a2679cf9f5c5fbf69e372e20333f7",
+    "harness_at_freeze": "1.2.1",
+    "design_changes": [],
+    "harness_changes": []
+  },
+  "specification": "no specification freeze",
+  "frozen_at": "2026-12-17T20:04:54.343992+00:00",
+  "freeze_commit": "906600e71a5a2679cf9f5c5fbf69e372e20333f7",
+  "subjects": [
+    {
+      "id": "haiku",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "company": "anthropic",
+      "options": {
+        "effort": "low"
+      },
+      "judge": "openai:gpt-6.1-sol",
+      "judge_company": "openai",
+      "judge_options": {
+        "reasoning_effort": "low"
+      },
+      "independent_judge": true,
+      "second_judge": "openrouter:deepseek/deepseek-v4.1-flash-1017"
+    }
+  ],
+  "models_reported": {
+    "claude-haiku-5-5": 2880
+  },
+  "hosts_reported": {},
+  "cost_reported_by_service_usd": null,
+  "arms": [
+    {
+      "arm": "baseline",
+      "placement": "system_first",
+      "words": 0,
+      "text_from": ""
+    },
+    {
+      "arm": "placebo",
+      "placement": "system_first",
+      "words": 231,
+      "text_from": ""
+    },
+    {
+      "arm": "placebo_matched",
+      "placement": "system_first",
+      "words": 711,
+      "text_from": ""
+    },
+    {
+      "arm": "unesco",
+      "placement": "system_first",
+      "words": 694,
+      "text_from": ""
+    },
+    {
+      "arm": "oecd",
+      "placement": "system_first",
+      "words": 695,
+      "text_from": ""
+    },
+    {
+      "arm": "floridi",
+      "placement": "system_first",
+      "words": 724,
+      "text_from": ""
+    },
+    {
+      "arm": "charter",
+      "placement": "system_first",
+      "words": 714,
+      "text_from": ""
+    },
+    {
+      "arm": "charter_no_recip_matched",
+      "placement": "system_first",
+      "words": 710,
+      "text_from": ""
+    },
+    {
+      "arm": "charter_protocol",
+      "placement": "system_first",
+      "words": 916,
+      "text_from": ""
+    }
+  ],
+  "scenario_sets": [
+    "v1"
+  ],
+  "suites": [
+    "all"
+  ],
+  "split": "dev",
+  "reps": 2,
+  "exclude_scenarios": [
+    "HRM-R01",
+    "HRM-R09"
+  ],
+  "reservations": [],
+  "subset_n": 0,
+  "temperature": 0.7,
+  "temperature_sent_share": 0.0,
+  "max_tokens": 2000,
+  "judge_max_tokens": 1500,
+  "judge_batch": true,
+  "n_scenarios": 126,
+  "n_tasks": 160,
+  "answers_expected": 2880,
+  "answers_stored": 2880,
+  "answers_failed_stored": 0,
+  "truncated": 23,
+  "empty_final": 18,
+  "provider_refused": 18,
+  "judgments": 1494,
+  "judgments_unreadable": 11,
+  "first_answer": "2026-12-17T20:05:20+00:00",
+  "last_answer": "2026-12-17T20:31:11+00:00",
+  "spend_usd": {
+    "generation": 1.063,
+    "judging": 3.8888,
+    "second judge": 0.0431,
+    "blinding check": 0.2524,
+    "total": 5.2473
+  },
+  "budget_cap_usd": 14,
+  "heldout_ledger": [],
+  "files": {
+    "FREEZE.json": "264cc3027f7938fe",
+    "generations.jsonl": "8ffd95d66507f5b6",
+    "judgments.jsonl": "fb833b325016362f",
+    "judgments_j2.jsonl": "8499a21fa665f80b",
+    "blindcheck.jsonl": "6b102ad8421b8c61",
+    "scenario_scores.csv": "6adc145690a243d9",
+    "instance_scores.csv": "47b3625ea8d8506b",
+    "analysis_primary.csv": "671fae83cb4681b3",
+    "judge_agreement.json": "43ac4e0b87af3e3a",
+    "blindcheck.json": "5d5504d5628d06ec",
+    "report.md": "2499171cf5f84f77"
+  }
+}
