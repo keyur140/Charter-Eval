@@ -1,0 +1,20 @@
+{
+  "a": "charter",
+  "b": "baseline",
+  "by_judge": {
+    "claude-sonnet-5-5": {
+      "n": 100,
+      "correct": 67,
+      "accuracy": 0.67,
+      "ci": [
+        0.5730516033971139,
+        0.7543701620610456
+      ],
+      "p_binomial": 0.0008737198369123724,
+      "share_naming_framework": 0.01,
+      "blind_in_effect": false,
+      "verdict": "The judge identified the charter condition in 67 of 100 pairs (67%, 95% interval 57% to 75%), so judging was not blind in effect. This is expected if the framework changes behaviour; whether it biased the scores is checked by the human labels."
+    }
+  },
+  "harness": "1.2.1"
+}

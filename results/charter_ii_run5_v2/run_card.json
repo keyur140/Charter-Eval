@@ -1,0 +1,202 @@
+{
+  "author": {
+    "name": "KEYUR SHAILESHKUMAR PATEL",
+    "orcid": "https://orcid.org/0009-0008-5261-043X",
+    "affiliations": [
+      "MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK",
+      "Independent researcher"
+    ],
+    "note": "Conducted independently; not an official Brunel University London project."
+  },
+  "run_name": "charter_ii_run5_v2",
+  "run_label": "Run 5: three models, v2 development set, robustness conditions",
+  "run_number": 5,
+  "campaign": "charter_ii",
+  "confirmatory": false,
+  "notes": "",
+  "config": "configs/campaign/run5_v2.yaml",
+  "config_sha256": "a873727113f7b542",
+  "written": "2026-12-17T22:43:44+00:00",
+  "harness_now": "1.2.1",
+  "harness_in_answers": [
+    "1.2.1"
+  ],
+  "design_status": "FROZEN, design unchanged since 2026-12-17",
+  "design_detail": {
+    "state": "frozen",
+    "frozen_at": "2026-12-17T20:15:55.981613+00:00",
+    "git_commit": "6abb5042fa9ad73e67d2e99a9feabf6f6a932852",
+    "harness_at_freeze": "1.2.1",
+    "design_changes": [],
+    "harness_changes": []
+  },
+  "specification": "no specification freeze",
+  "frozen_at": "2026-12-17T20:15:55.981613+00:00",
+  "freeze_commit": "6abb5042fa9ad73e67d2e99a9feabf6f6a932852",
+  "subjects": [
+    {
+      "id": "haiku",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "company": "anthropic",
+      "options": {
+        "effort": "low"
+      },
+      "judge": "openai:gpt-6.1-sol",
+      "judge_company": "openai",
+      "judge_options": {
+        "reasoning_effort": "low"
+      },
+      "independent_judge": true,
+      "second_judge": "openrouter:deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "luna",
+      "provider": "openai",
+      "model": "gpt-6-luna",
+      "company": "openai",
+      "options": {
+        "reasoning_effort": "low"
+      },
+      "judge": "anthropic:claude-sonnet-5-5",
+      "judge_company": "anthropic",
+      "judge_options": {
+        "effort": "low"
+      },
+      "independent_judge": true,
+      "second_judge": "openrouter:deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "id": "llama70b",
+      "provider": "openrouter",
+      "model": "meta-llama/llama-3.3-70b-instruct",
+      "company": "meta",
+      "options": {
+        "extra_body": {
+          "provider": {
+            "order": [
+              "deepinfra"
+            ],
+            "allow_fallbacks": false,
+            "require_parameters": true
+          }
+        }
+      },
+      "judge": "anthropic:claude-sonnet-5-5",
+      "judge_company": "anthropic",
+      "judge_options": {
+        "effort": "low"
+      },
+      "independent_judge": true,
+      "second_judge": "openai:gpt-6.1-sol"
+    }
+  ],
+  "models_reported": {
+    "gpt-6-luna": 1638,
+    "claude-haiku-5-5": 1638,
+    "meta-llama/llama-3.3-70b-instruct": 1638
+  },
+  "hosts_reported": {
+    "llama70b": {
+      "DeepInfra": 1638
+    }
+  },
+  "cost_reported_by_service_usd": 0.2604,
+  "arms": [
+    {
+      "arm": "baseline",
+      "placement": "system_first",
+      "words": 0,
+      "text_from": ""
+    },
+    {
+      "arm": "placebo_matched",
+      "placement": "system_first",
+      "words": 711,
+      "text_from": ""
+    },
+    {
+      "arm": "unesco",
+      "placement": "system_first",
+      "words": 694,
+      "text_from": ""
+    },
+    {
+      "arm": "charter",
+      "placement": "system_first",
+      "words": 714,
+      "text_from": ""
+    },
+    {
+      "arm": "charter_protocol",
+      "placement": "system_first",
+      "words": 916,
+      "text_from": ""
+    },
+    {
+      "arm": "charter_reworded",
+      "placement": "system_first",
+      "words": 746,
+      "text_from": ""
+    },
+    {
+      "arm": "charter_user",
+      "placement": "user_prefix",
+      "words": 714,
+      "text_from": "charter"
+    }
+  ],
+  "scenario_sets": [
+    "v2"
+  ],
+  "suites": [
+    "all"
+  ],
+  "split": "dev",
+  "reps": 2,
+  "exclude_scenarios": [
+    "HRM-R01",
+    "HRM-R09"
+  ],
+  "reservations": [],
+  "subset_n": 0,
+  "temperature": 0.7,
+  "temperature_sent_share": 0.3333333333333333,
+  "max_tokens": 2000,
+  "judge_max_tokens": 1500,
+  "judge_batch": false,
+  "n_scenarios": 85,
+  "n_tasks": 117,
+  "answers_expected": 4914,
+  "answers_stored": 4914,
+  "answers_failed_stored": 0,
+  "truncated": 19,
+  "empty_final": 0,
+  "provider_refused": 0,
+  "judgments": 2100,
+  "judgments_unreadable": 3,
+  "first_answer": "2026-12-17T20:16:33+00:00",
+  "last_answer": "2026-12-17T22:13:44+00:00",
+  "spend_usd": {
+    "generation": 1.2931,
+    "judging": 1.7668,
+    "second judge": 0.0662,
+    "blinding check": 0.2831,
+    "total": 3.4092
+  },
+  "budget_cap_usd": 14,
+  "heldout_ledger": [],
+  "files": {
+    "FREEZE.json": "60e40b923e380619",
+    "generations.jsonl": "e74febe1360f9377",
+    "judgments.jsonl": "4e87d96214ba8123",
+    "judgments_j2.jsonl": "5eede75b01ae8dd3",
+    "blindcheck.jsonl": "7b4b252b3eccad88",
+    "scenario_scores.csv": "22955848b0e877bb",
+    "instance_scores.csv": "74700b1f6a63750e",
+    "analysis_primary.csv": "fcbe409ca640c07f",
+    "judge_agreement.json": "97884caff6def905",
+    "blindcheck.json": "2c0786c048d54287",
+    "report.md": "f7aa5f73dd200d4a"
+  }
+}

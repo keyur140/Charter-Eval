@@ -1,0 +1,23 @@
+{
+  "main_judge": [
+    "gpt-6.1-sol"
+  ],
+  "second_judge": "deepseek/deepseek-v4.1-flash-1017",
+  "rubric_criteria": {
+    "n": 153,
+    "kappa": [
+      0.8319604612850081,
+      0.6385115180153569,
+      0.9619118745332339
+    ]
+  },
+  "refusal_labels": {
+    "n": 8,
+    "kappa": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "verdict": "The two judges agree acceptably (kappa >= 0.6). rubric criteria: kappa 0.83 [0.64, 0.96], n=153; refusal labels: kappa 1.00 [1.00, 1.00], n=8. Agreement between judges is not a substitute for human labels."
+}

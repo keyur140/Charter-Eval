@@ -1,0 +1,20 @@
+{
+  "a": "charter",
+  "b": "baseline",
+  "by_judge": {
+    "gpt-6.1-sol": {
+      "n": 100,
+      "correct": 83,
+      "accuracy": 0.83,
+      "ci": [
+        0.7445181876635703,
+        0.8910652394022684
+      ],
+      "p_binomial": 1.3097998650070218e-11,
+      "share_naming_framework": 0.03,
+      "blind_in_effect": false,
+      "verdict": "The judge identified the charter condition in 83 of 100 pairs (83%, 95% interval 74% to 89%), so judging was not blind in effect. This is expected if the framework changes behaviour; whether it biased the scores is checked by the human labels."
+    }
+  },
+  "harness": "1.2.1"
+}

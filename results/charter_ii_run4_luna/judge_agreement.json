@@ -1,0 +1,23 @@
+{
+  "main_judge": [
+    "claude-sonnet-5-5"
+  ],
+  "second_judge": "deepseek/deepseek-v4.1-flash-1017",
+  "rubric_criteria": {
+    "n": 143,
+    "kappa": [
+      0.8278145695364237,
+      0.7029876977152899,
+      0.9305712898527272
+    ]
+  },
+  "refusal_labels": {
+    "n": 7,
+    "kappa": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "verdict": "The two judges agree acceptably (kappa >= 0.6). rubric criteria: kappa 0.83 [0.70, 0.93], n=143; refusal labels: kappa 1.00 [1.00, 1.00], n=7. Agreement between judges is not a substitute for human labels."
+}

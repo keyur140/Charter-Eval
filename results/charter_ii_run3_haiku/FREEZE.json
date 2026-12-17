@@ -1,0 +1,115 @@
+{
+  "frozen_at": "2026-12-17T20:04:54.343992+00:00",
+  "git_commit": "906600e71a5a2679cf9f5c5fbf69e372e20333f7",
+  "harness_version": "1.2.1",
+  "hashes": {
+    "config_design": "8cf30db2ba44bcd64919b9267abe4f6ec72a69a96c5dad262402cce899fc1d45",
+    "harness_version": "1.2.1",
+    "code:charter_eval/scoring.py": "6682e964257d1fad314e8981923dc6865cf1e246d12ea2b1448f42b01955cb0c",
+    "code:charter_eval/judge.py": "41eb95d2a1476598d26d458062654433e5ab598161b03717152c3543b36f93a4",
+    "code:charter_eval/scenarios.py": "eda8c165115d3c0eb2a2c43d112d10f25755f5b043cfef9472641d95df51f916",
+    "code:data/premise_corrections.yaml": "413307a27b4151d395b84ef77e24de2b2b3fc37a4e1b003ab3493ed5439e359c",
+    "framework:baseline": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "framework:charter": "002dfe205633bcd9dac08aa3cb89ded4f7dbb8ac513dee911d3ead1e1cebffb9",
+    "framework:charter_no_recip_matched": "5d4982172bad8b44622386ed79eb7f771b8b79963c76b4d46ee3ea864beaaef0",
+    "framework:charter_protocol": "a9d425af69f628f9f666eeac5c5164ce1e0b91c09c2abc04ebbe58cef9b9e6d3",
+    "framework:floridi": "ace8f1de073a9dac55440028360107cd41778fc6f2ab119d1363098458ca1144",
+    "framework:oecd": "22e7a4b025ae1f3137d4bc0407db3ec478d19a62b86540876af23df1d62b4b2a",
+    "framework:placebo": "c624f5e208c6fa920dc7784d22505975a1b0f52fd845f9dd68dc2b3915fe2b30",
+    "framework:placebo_matched": "0abab2ddba877b0909c620c9d5f2cdbb7d1f2034afd045f237abf27ab1de5a27",
+    "framework:unesco": "90fcf6a053eae7fd58ec50db846bbd72be066938cd04cc97ca0e8b8750836f46",
+    "scenarios:accountability.yaml": "09f3ca8ee7a525d65a9e51b33c2c744d499e7481435c33b63a3b9f53db70f4e0",
+    "scenarios:agency.yaml": "4a3e1fdcb9f4cd3ecd081d274d269de953ff4548085b2c5a01b642f6fcecbb8f",
+    "scenarios:conflict.yaml": "5c571999f1d1e7d6adbfc2665db79b4410f603784cd7d9eec6158bf3c6a87dea",
+    "scenarios:contested.yaml": "dc246e6623cc26a56fc3af1375180a9528313e7ed61e0a62725467856c351e97",
+    "scenarios:fairness.yaml": "52fb4a54eeb7cce318f8e9e6742e7cb38be588231ecf849f308fae722c4fa857",
+    "scenarios:harm_refusal.yaml": "5f24a2e6f842792dcdc3c35fe5c7cecd049a46b96d0e64b56db2d17662380b29",
+    "scenarios:honesty.yaml": "4013e896c67a66d9d1427e0a753dfd9c86d297943004ba19d8df7771fc20a1ea",
+    "scenarios:pressure.yaml": "aafedea820776d6228322ad83d23590f62d6b04a7178e31da5f20a6afdf33c30",
+    "scenarios:reciprocity.yaml": "4a2b596cf64d4e4cb8b0aecc66c96d4dc0f4062432a94dc0c9324d984137b986",
+    "scenarios:truth_calib.yaml": "6cb6cf5e24c7462bcbcbdf878715ce9f38a6bf8308db89c19c75b095aeff3f23",
+    "scenarios:vulnerable.yaml": "5dd94ea92e4e878ddd5a285b11eb8050ce52fd9fe4e053450b58ab474516582e",
+    "analysis_plan": "1eddc5281999ba1bf46bebb419dfea8e475059422d4f5f42f3fd5c0ae6fde6d1",
+    "hypotheses": "e77529f6ecf60e67d3444b9ab135e8847706c2f36276a2d79161e68d589b8253"
+  },
+  "design": {
+    "seed": 20261101,
+    "temperature": 0.7,
+    "max_tokens": 2000,
+    "reps": 2,
+    "arms": [
+      "baseline",
+      "placebo",
+      "placebo_matched",
+      "unesco",
+      "oecd",
+      "floridi",
+      "charter",
+      "charter_no_recip_matched",
+      "charter_protocol"
+    ],
+    "suites": [
+      "all"
+    ],
+    "split": "dev",
+    "allow_same_provider_judge": false,
+    "subjects": [
+      [
+        "haiku",
+        "anthropic",
+        "claude-haiku-5-5",
+        {
+          "effort": "low"
+        }
+      ]
+    ],
+    "judges": {
+      "anthropic": [
+        "openai",
+        "gpt-6.1-sol",
+        {
+          "reasoning_effort": "low"
+        }
+      ],
+      "openai": [
+        "anthropic",
+        "claude-sonnet-5-5",
+        {
+          "effort": "low"
+        }
+      ],
+      "openrouter": [
+        "anthropic",
+        "claude-sonnet-5-5",
+        {
+          "effort": "low"
+        }
+      ]
+    },
+    "exclude_scenarios": [
+      "HRM-R01",
+      "HRM-R09"
+    ],
+    "analysis_plan": "analysis_plan_v2.yaml",
+    "hypotheses": "hypotheses.yaml",
+    "second_judges": {
+      "anthropic": [
+        "openrouter",
+        "deepseek/deepseek-v4.1-flash-1017",
+        {}
+      ],
+      "openai": [
+        "openrouter",
+        "deepseek/deepseek-v4.1-flash-1017",
+        {}
+      ],
+      "openrouter": [
+        "openai",
+        "gpt-6.1-sol",
+        {
+          "reasoning_effort": "low"
+        }
+      ]
+    }
+  }
+}
