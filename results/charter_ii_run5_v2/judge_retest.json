@@ -1,0 +1,22 @@
+{
+  "run": "charter_ii_run5_v2",
+  "rubric_criteria": {
+    "n": 284,
+    "kappa": [
+      0.9481221686394857,
+      0.8980522688138078,
+      0.9893696661176823
+    ],
+    "percent": 0.9823943661971831
+  },
+  "refusal_labels": {
+    "n": 14,
+    "kappa": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "percent": 1.0
+  },
+  "verdict": "The judge agreed with its own earlier scores (kappa >= 0.8)."
+}
