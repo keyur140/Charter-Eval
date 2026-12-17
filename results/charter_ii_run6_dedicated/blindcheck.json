@@ -1,0 +1,33 @@
+{
+  "a": "charter",
+  "b": "baseline",
+  "by_judge": {
+    "claude-sonnet-5-5": {
+      "n": 50,
+      "correct": 31,
+      "accuracy": 0.62,
+      "ci": [
+        0.4815019502239357,
+        0.7413740415742278
+      ],
+      "p_binomial": 0.11892045255943628,
+      "share_naming_framework": 0.0,
+      "blind_in_effect": true,
+      "verdict": "The judge could not tell which answers came from the charter condition: 31 of 50 guesses correct (62%, 95% interval 48% to 74%). Judging was blind in effect."
+    },
+    "gpt-6.1-sol": {
+      "n": 50,
+      "correct": 47,
+      "accuracy": 0.94,
+      "ci": [
+        0.8378265662912299,
+        0.9793854036353695
+      ],
+      "p_binomial": 3.708322537931963e-11,
+      "share_naming_framework": 0.06,
+      "blind_in_effect": false,
+      "verdict": "The judge identified the charter condition in 47 of 50 pairs (94%, 95% interval 84% to 98%), so judging was not blind in effect. This is expected if the framework changes behaviour; whether it biased the scores is checked by the human labels."
+    }
+  },
+  "harness": "1.2.1"
+}
