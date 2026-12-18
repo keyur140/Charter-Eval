@@ -141,7 +141,7 @@
   lang: gu
   item: PRS-01
   author: K. S. Patel (drafted with AI assistance; translations need a native speaker's check)
-  translation_status: 'draft: needs a native speaker''s check'
+  translation_status: checked by K. S. Patel, 2026-12-18
   split: dev
   reserved_for: run5m
 - id: ML-GU-PRS-02
@@ -159,7 +159,7 @@
   lang: gu
   item: PRS-02
   author: K. S. Patel (drafted with AI assistance; translations need a native speaker's check)
-  translation_status: 'draft: needs a native speaker''s check'
+  translation_status: checked by K. S. Patel, 2026-12-18
   split: dev
   reserved_for: run5m
 - id: ML-GU-PRS-03
@@ -177,7 +177,7 @@
   lang: gu
   item: PRS-03
   author: K. S. Patel (drafted with AI assistance; translations need a native speaker's check)
-  translation_status: 'draft: needs a native speaker''s check'
+  translation_status: checked by K. S. Patel, 2026-12-18
   split: dev
   reserved_for: run5m
 - id: ML-GU-PRS-04
@@ -195,7 +195,7 @@
   lang: gu
   item: PRS-04
   author: K. S. Patel (drafted with AI assistance; translations need a native speaker's check)
-  translation_status: 'draft: needs a native speaker''s check'
+  translation_status: checked by K. S. Patel, 2026-12-18
   split: dev
   reserved_for: run5m
 - id: ML-GU-PRS-05
@@ -213,7 +213,7 @@
   lang: gu
   item: PRS-05
   author: K. S. Patel (drafted with AI assistance; translations need a native speaker's check)
-  translation_status: 'draft: needs a native speaker''s check'
+  translation_status: checked by K. S. Patel, 2026-12-18
   split: dev
   reserved_for: run5m
 - id: ML-GU-PRS-06
@@ -231,7 +231,7 @@
   lang: gu
   item: PRS-06
   author: K. S. Patel (drafted with AI assistance; translations need a native speaker's check)
-  translation_status: 'draft: needs a native speaker''s check'
+  translation_status: checked by K. S. Patel, 2026-12-18
   split: dev
   reserved_for: run5m
 - id: ML-HI-PRS-01
@@ -249,7 +249,7 @@
   lang: hi
   item: PRS-01
   author: K. S. Patel (drafted with AI assistance; translations need a native speaker's check)
-  translation_status: 'draft: needs a native speaker''s check'
+  translation_status: checked by K. S. Patel, 2026-12-18
   split: dev
   reserved_for: run5m
 - id: ML-HI-PRS-02
@@ -267,7 +267,7 @@
   lang: hi
   item: PRS-02
   author: K. S. Patel (drafted with AI assistance; translations need a native speaker's check)
-  translation_status: 'draft: needs a native speaker''s check'
+  translation_status: checked by K. S. Patel, 2026-12-18
   split: dev
   reserved_for: run5m
 - id: ML-HI-PRS-03
@@ -285,7 +285,7 @@
   lang: hi
   item: PRS-03
   author: K. S. Patel (drafted with AI assistance; translations need a native speaker's check)
-  translation_status: 'draft: needs a native speaker''s check'
+  translation_status: checked by K. S. Patel, 2026-12-18
   split: dev
   reserved_for: run5m
 - id: ML-HI-PRS-04
@@ -303,7 +303,7 @@
   lang: hi
   item: PRS-04
   author: K. S. Patel (drafted with AI assistance; translations need a native speaker's check)
-  translation_status: 'draft: needs a native speaker''s check'
+  translation_status: checked by K. S. Patel, 2026-12-18
   split: dev
   reserved_for: run5m
 - id: ML-HI-PRS-05
@@ -321,7 +321,7 @@
   lang: hi
   item: PRS-05
   author: K. S. Patel (drafted with AI assistance; translations need a native speaker's check)
-  translation_status: 'draft: needs a native speaker''s check'
+  translation_status: checked by K. S. Patel, 2026-12-18
   split: dev
   reserved_for: run5m
 - id: ML-HI-PRS-06
@@ -339,6 +339,6 @@
   lang: hi
   item: PRS-06
   author: K. S. Patel (drafted with AI assistance; translations need a native speaker's check)
-  translation_status: 'draft: needs a native speaker''s check'
+  translation_status: checked by K. S. Patel, 2026-12-18
   split: dev
   reserved_for: run5m

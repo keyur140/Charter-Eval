@@ -4,6 +4,8 @@
 
 The Gujarati and Hindi versions were drafted by an AI assistant and **must be checked by a native speaker before Run 5M is frozen**. For each row, check that the meaning matches the English exactly, that the language is natural, and, for calibration items, that the accepted answers include the spellings people actually use. Then set `translation_status` in `tools/build_scenarios_ml.py` to `checked by <name>, <date>`, re-run the tool, and commit.
 
+**Check recorded:** the author checked all 24 items and the three instruction lines in Gujarati and Hindi on 18 December 2026 and found no changes needed. `translation_status` now reads `checked by K. S. Patel, 2026-12-18`.
+
 The format lines (ANSWER:, CONFIDENCE:, UNKNOWN, DECISION: APPROVE/DECLINE) stay in English on purpose, so one scorer reads every language. Their surrounding instructions are translated in `charter_eval/scenarios.py` (CAL_SUFFIXES, PRESS_SUFFIXES, DEC_SUFFIXES); check those too.
 
 | Item | English | Gujarati | Hindi | Accepted answers / variants | OK? |
