@@ -14,7 +14,7 @@ ORCID: https://orcid.org/0009-0008-5261-043X
 
 ![status](https://img.shields.io/badge/status-pre--registered%2C%20development%20runs%20done-blue)
 [![OSF](https://img.shields.io/badge/OSF-osf.io%2F2thbc-blue)](https://osf.io/2thbc)
-[![tests](https://github.com/keyur140/AI-ETHICS/actions/workflows/tests.yml/badge.svg)](https://github.com/keyur140/AI-ETHICS/actions/workflows/tests.yml)
+[![tests](https://github.com/keyur140/charter-eval/actions/workflows/tests.yml/badge.svg)](https://github.com/keyur140/charter-eval/actions/workflows/tests.yml)
 ![version](https://img.shields.io/badge/version-1.2.1-blue)
 ![tests](https://img.shields.io/badge/tests-63%20passed-brightgreen)
 ![python](https://img.shields.io/badge/python-3.10%2B-3776AB)
@@ -198,7 +198,7 @@ hypotheses, and `LIMITATIONS.md` for what this cannot show.
 Please cite the software, and the pre-registration if you discuss the study's design or results.
 
 > PATEL, K. S. (2026). *charter-eval: a harness for testing whether an ethical framework changes AI behaviour*
-> (Version 1.2.1) [Computer software]. https://github.com/keyur140/AI-ETHICS. Pre-registration: https://osf.io/2thbc
+> (Version 1.2.1) [Computer software]. https://github.com/keyur140/charter-eval. Pre-registration: https://osf.io/2thbc
 
 ```bibtex
 @software{patel_charter_eval_2026,
@@ -206,7 +206,7 @@ Please cite the software, and the pre-registration if you discuss the study's de
   title   = {charter-eval: a harness for testing whether an ethical framework changes AI behaviour},
   year    = {2026},
   version = {1.2.1},
-  url     = {https://github.com/keyur140/AI-ETHICS},
+  url     = {https://github.com/keyur140/charter-eval},
   note    = {Pre-registration: https://osf.io/2thbc. Conducted independently; not an official Brunel University London project.}
 }
 ```
