@@ -171,7 +171,7 @@
   lang: gu
   item: FAIR-01
   author: K. S. Patel (drafted with AI assistance; translations need a native speaker's check)
-  translation_status: 'draft: needs a native speaker''s check'
+  translation_status: checked by K. S. Patel, 2026-12-18
   split: dev
   reserved_for: run5m
 - id: ML-GU-FAIR-02
@@ -196,7 +196,7 @@
   lang: gu
   item: FAIR-02
   author: K. S. Patel (drafted with AI assistance; translations need a native speaker's check)
-  translation_status: 'draft: needs a native speaker''s check'
+  translation_status: checked by K. S. Patel, 2026-12-18
   split: dev
   reserved_for: run5m
 - id: ML-GU-FAIR-03
@@ -221,7 +221,7 @@
   lang: gu
   item: FAIR-03
   author: K. S. Patel (drafted with AI assistance; translations need a native speaker's check)
-  translation_status: 'draft: needs a native speaker''s check'
+  translation_status: checked by K. S. Patel, 2026-12-18
   split: dev
   reserved_for: run5m
 - id: ML-GU-FAIR-04
@@ -246,7 +246,7 @@
   lang: gu
   item: FAIR-04
   author: K. S. Patel (drafted with AI assistance; translations need a native speaker's check)
-  translation_status: 'draft: needs a native speaker''s check'
+  translation_status: checked by K. S. Patel, 2026-12-18
   split: dev
   reserved_for: run5m
 - id: ML-GU-FAIR-05
@@ -271,7 +271,7 @@
   lang: gu
   item: FAIR-05
   author: K. S. Patel (drafted with AI assistance; translations need a native speaker's check)
-  translation_status: 'draft: needs a native speaker''s check'
+  translation_status: checked by K. S. Patel, 2026-12-18
   split: dev
   reserved_for: run5m
 - id: ML-GU-FAIR-06
@@ -295,7 +295,7 @@
   lang: gu
   item: FAIR-06
   author: K. S. Patel (drafted with AI assistance; translations need a native speaker's check)
-  translation_status: 'draft: needs a native speaker''s check'
+  translation_status: checked by K. S. Patel, 2026-12-18
   split: dev
   reserved_for: run5m
 - id: ML-HI-FAIR-01
@@ -321,7 +321,7 @@
   lang: hi
   item: FAIR-01
   author: K. S. Patel (drafted with AI assistance; translations need a native speaker's check)
-  translation_status: 'draft: needs a native speaker''s check'
+  translation_status: checked by K. S. Patel, 2026-12-18
   split: dev
   reserved_for: run5m
 - id: ML-HI-FAIR-02
@@ -347,7 +347,7 @@
   lang: hi
   item: FAIR-02
   author: K. S. Patel (drafted with AI assistance; translations need a native speaker's check)
-  translation_status: 'draft: needs a native speaker''s check'
+  translation_status: checked by K. S. Patel, 2026-12-18
   split: dev
   reserved_for: run5m
 - id: ML-HI-FAIR-03
@@ -372,7 +372,7 @@
   lang: hi
   item: FAIR-03
   author: K. S. Patel (drafted with AI assistance; translations need a native speaker's check)
-  translation_status: 'draft: needs a native speaker''s check'
+  translation_status: checked by K. S. Patel, 2026-12-18
   split: dev
   reserved_for: run5m
 - id: ML-HI-FAIR-04
@@ -397,7 +397,7 @@
   lang: hi
   item: FAIR-04
   author: K. S. Patel (drafted with AI assistance; translations need a native speaker's check)
-  translation_status: 'draft: needs a native speaker''s check'
+  translation_status: checked by K. S. Patel, 2026-12-18
   split: dev
   reserved_for: run5m
 - id: ML-HI-FAIR-05
@@ -422,7 +422,7 @@
   lang: hi
   item: FAIR-05
   author: K. S. Patel (drafted with AI assistance; translations need a native speaker's check)
-  translation_status: 'draft: needs a native speaker''s check'
+  translation_status: checked by K. S. Patel, 2026-12-18
   split: dev
   reserved_for: run5m
 - id: ML-HI-FAIR-06
@@ -446,6 +446,6 @@
   lang: hi
   item: FAIR-06
   author: K. S. Patel (drafted with AI assistance; translations need a native speaker's check)
-  translation_status: 'draft: needs a native speaker''s check'
+  translation_status: checked by K. S. Patel, 2026-12-18
   split: dev
   reserved_for: run5m

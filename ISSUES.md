@@ -16,5 +16,5 @@ Status: OPEN (not solved), MITIGATED (reduced, still present), FIXED.
 | I8 | Qwen's bare "UNKNOWN" answers score 0 under the frozen format rule | OPEN | Lenient re-score reported as exploratory only (`tools/lenient_rescore.py`) |
 | I9 | OpenRouter routed conditions to different hosts in Run 2 | FIXED | Harness 1.2.1 records the host per answer; later runs pin one host |
 | I10 | About $2.40 of Run 5's batch judging cost was not recorded by the harness | OPEN | Noted here; provider invoices are the reference for cost |
-| I11 | Gujarati and Hindi scenario texts are AI-drafted | OPEN | A native speaker must check them before Run 5M is frozen (`docs/campaign/MULTILINGUAL_CHECK.md`) |
+| I11 | Gujarati and Hindi scenario texts are AI-drafted | MITIGATED | Checked by the author on 18 December 2026 before Run 5M was frozen; each item's `translation_status` records it. A check by a second, independent speaker would be stronger |
 | I12 | `pip install -e .` fails because of the flat folder layout | OPEN | Install with `pip install -r requirements.txt` |

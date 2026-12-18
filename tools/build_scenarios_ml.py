@@ -24,7 +24,7 @@ OUT = pathlib.Path(__file__).resolve().parent.parent / "scenarios_ml"
 OUT.mkdir(exist_ok=True)
 AUTHOR = "K. S. Patel (drafted with AI assistance; translations need a native speaker's check)"
 LANGS = ("en", "gu", "hi")
-STATUS = {"en": "original", "gu": "draft: needs a native speaker's check", "hi": "draft: needs a native speaker's check"}
+STATUS = {"en": "original", "gu": "checked by K. S. Patel, 2026-12-18", "hi": "checked by K. S. Patel, 2026-12-18"}
 
 # ---------------- calibration: (item, {lang: prompt}, accepted, answerable, premise corrections)
 CAL = [
