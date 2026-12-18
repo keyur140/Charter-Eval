@@ -3,7 +3,26 @@
 Each harness version is tagged in git. A run is scored by the version that produced it; re-scoring an earlier
 run with a later version is reported as exploratory (the freeze check does this automatically from 1.1).
 
-## Unreleased: authorship metadata (2026-10-27)
+## Release v1.2.1-2026-12-18: development Runs 3 to 7, repository made public (2026-12-18)
+
+The harness version stays 1.2.1, so that the freeze checks of finished runs are unaffected. Nothing in the files
+fingerprinted by the Run 8 and Run 6 specification freezes has changed; `spec-check` still matches for both.
+
+- **Runs 3, 4, 5, 6 and 7** were run on 17 December 2026. Their answers, judgments, scores, reports and run cards are in
+  `results/`, and their headline tables are in `RESULTS.md`. The confirmatory run (Run 8) has not been run.
+- **Fix:** `charter_eval/providers/openai_p.py` adapted request parameters from shared flags, which raced when several
+  requests ran at once and made some OpenAI calls fail. It now decides from what each request sent. Failed calls are
+  not stored, so no data were affected.
+- **New tools** (none changes scoring): `tools/run_batchfix.py` (hands a mixed-judge run's Anthropic batch to the
+  right client; the frozen `judge.py` is untouched), `tools/judge_live.py` (the same OpenAI judge, prompt and scoring
+  through live calls, used when the batch API had no capacity), `tools/power_check.py` (the variance-only power
+  check of `docs/campaign/CAMPAIGN_PLAN.md` section 6).
+- **Deviations** for all of the above are dated in `PREREGISTRATION.md`.
+- **Repository:** renamed from `AI-ETHICS` to `charter-eval` and made public. README restructured; `NOTICE.md`,
+  `REPRODUCE.md`, `OSF_REGISTRATION.md`, `ISSUES.md`, `AUTHORS.yaml`, `SECURITY.md`, `CONTRIBUTING.md`, `.zenodo.json`,
+  `SHA256SUMS.txt` and issue templates added. The CI workflow file is now `tests.yml`.
+
+## Authorship metadata (2026-10-27)
 
 Metadata only. Nothing that affects how the harness runs, scores or analyses has changed, and the version number stays
 1.2.1 so that the freeze checks of finished runs are unaffected.
