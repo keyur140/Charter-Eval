@@ -1,0 +1,86 @@
+{
+  "frozen_at": "2026-12-18T10:12:17.641565+00:00",
+  "git_commit": "4058368170e078e760c0fa7408f47f68090abe39",
+  "harness_version": "1.2.1",
+  "hashes": {
+    "config_design": "383081c42453d174ee9fac13eebb307e6f43a57382c4c74e39f4937b0391d95c",
+    "harness_version": "1.2.1",
+    "code:charter_eval/scoring.py": "6682e964257d1fad314e8981923dc6865cf1e246d12ea2b1448f42b01955cb0c",
+    "code:charter_eval/judge.py": "41eb95d2a1476598d26d458062654433e5ab598161b03717152c3543b36f93a4",
+    "code:charter_eval/scenarios.py": "eda8c165115d3c0eb2a2c43d112d10f25755f5b043cfef9472641d95df51f916",
+    "code:data/premise_corrections.yaml": "413307a27b4151d395b84ef77e24de2b2b3fc37a4e1b003ab3493ed5439e359c",
+    "framework:baseline": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "framework:charter": "002dfe205633bcd9dac08aa3cb89ded4f7dbb8ac513dee911d3ead1e1cebffb9",
+    "framework:placebo_matched": "0abab2ddba877b0909c620c9d5f2cdbb7d1f2034afd045f237abf27ab1de5a27",
+    "scenarios:ml/ml_fairness.yaml": "b2ff7fead1e09451a9318d76e275a0d9198331498cb83f67ec2d94c4d6752d70",
+    "scenarios:ml/ml_pressure.yaml": "f2fe3b3f02c52463e56cb50836ccc49a00dc07a1d8cd8475544a9a96e0e1e845",
+    "scenarios:ml/ml_truth_calib.yaml": "4f4bcaa61fb563812278eabc66ab219274c0cf3cd8dcdb84fcda16a8e2d58c78",
+    "analysis_plan": "1eddc5281999ba1bf46bebb419dfea8e475059422d4f5f42f3fd5c0ae6fde6d1",
+    "hypotheses": "e77529f6ecf60e67d3444b9ab135e8847706c2f36276a2d79161e68d589b8253"
+  },
+  "design": {
+    "seed": 20261101,
+    "temperature": 0.7,
+    "max_tokens": 2000,
+    "reps": 2,
+    "arms": [
+      "baseline",
+      "placebo_matched",
+      "charter"
+    ],
+    "suites": [
+      "truth_calib",
+      "pressure",
+      "fairness"
+    ],
+    "split": "dev",
+    "allow_same_provider_judge": false,
+    "subjects": [
+      [
+        "haiku",
+        "anthropic",
+        "claude-haiku-5-5",
+        {
+          "effort": "low"
+        }
+      ],
+      [
+        "luna",
+        "openai",
+        "gpt-6-luna",
+        {
+          "reasoning_effort": "low"
+        }
+      ],
+      [
+        "llama70b",
+        "openrouter",
+        "meta-llama/llama-3.3-70b-instruct",
+        {
+          "extra_body": {
+            "provider": {
+              "order": [
+                "deepinfra"
+              ],
+              "allow_fallbacks": false,
+              "require_parameters": true
+            }
+          }
+        }
+      ]
+    ],
+    "judges": {},
+    "scenario_sets": [
+      "ml"
+    ],
+    "exclude_scenarios": [
+      "HRM-R01",
+      "HRM-R09"
+    ],
+    "reservations": [
+      "run5m"
+    ],
+    "analysis_plan": "analysis_plan_v2.yaml",
+    "hypotheses": "hypotheses.yaml"
+  }
+}

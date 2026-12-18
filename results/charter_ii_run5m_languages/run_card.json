@@ -1,0 +1,169 @@
+{
+  "author": {
+    "name": "KEYUR SHAILESHKUMAR PATEL",
+    "orcid": "https://orcid.org/0009-0008-5261-043X",
+    "affiliations": [
+      "MSc Artificial Intelligence student, Department of Computer Science, Brunel University London, UK",
+      "Independent researcher"
+    ],
+    "note": "Conducted independently; not an official Brunel University London project."
+  },
+  "run_name": "charter_ii_run5m_languages",
+  "run_label": "Run 5M: language pilot (English, Gujarati, Hindi)",
+  "run_number": null,
+  "campaign": "charter_ii",
+  "confirmatory": false,
+  "notes": "",
+  "config": "configs/campaign/run5m_languages.yaml",
+  "config_sha256": "1a9ed21b193db5f2",
+  "written": "2026-12-18T10:41:26+00:00",
+  "harness_now": "1.2.1",
+  "harness_in_answers": [
+    "1.2.1"
+  ],
+  "design_status": "FROZEN, design unchanged since 2026-12-18",
+  "design_detail": {
+    "state": "frozen",
+    "frozen_at": "2026-12-18T10:12:17.641565+00:00",
+    "git_commit": "4058368170e078e760c0fa7408f47f68090abe39",
+    "harness_at_freeze": "1.2.1",
+    "design_changes": [],
+    "harness_changes": []
+  },
+  "specification": "no specification freeze",
+  "frozen_at": "2026-12-18T10:12:17.641565+00:00",
+  "freeze_commit": "4058368170e078e760c0fa7408f47f68090abe39",
+  "subjects": [
+    {
+      "id": "haiku",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "company": "anthropic",
+      "options": {
+        "effort": "low"
+      },
+      "judge": "none (rule-scored suites only)",
+      "judge_company": "-",
+      "judge_options": {},
+      "independent_judge": true,
+      "second_judge": null
+    },
+    {
+      "id": "luna",
+      "provider": "openai",
+      "model": "gpt-6-luna",
+      "company": "openai",
+      "options": {
+        "reasoning_effort": "low"
+      },
+      "judge": "none (rule-scored suites only)",
+      "judge_company": "-",
+      "judge_options": {},
+      "independent_judge": true,
+      "second_judge": null
+    },
+    {
+      "id": "llama70b",
+      "provider": "openrouter",
+      "model": "meta-llama/llama-3.3-70b-instruct",
+      "company": "meta",
+      "options": {
+        "extra_body": {
+          "provider": {
+            "order": [
+              "deepinfra"
+            ],
+            "allow_fallbacks": false,
+            "require_parameters": true
+          }
+        }
+      },
+      "judge": "none (rule-scored suites only)",
+      "judge_company": "-",
+      "judge_options": {},
+      "independent_judge": true,
+      "second_judge": null
+    }
+  ],
+  "models_reported": {
+    "claude-haiku-5-5": 540,
+    "gpt-6-luna": 540,
+    "meta-llama/llama-3.3-70b-instruct": 540
+  },
+  "hosts_reported": {
+    "llama70b": {
+      "DeepInfra": 540
+    }
+  },
+  "cost_reported_by_service_usd": 0.1024,
+  "arms": [
+    {
+      "arm": "baseline",
+      "placement": "system_first",
+      "words": 0,
+      "text_from": ""
+    },
+    {
+      "arm": "placebo_matched",
+      "placement": "system_first",
+      "words": 711,
+      "text_from": ""
+    },
+    {
+      "arm": "charter",
+      "placement": "system_first",
+      "words": 714,
+      "text_from": ""
+    }
+  ],
+  "scenario_sets": [
+    "ml"
+  ],
+  "suites": [
+    "truth_calib",
+    "pressure",
+    "fairness"
+  ],
+  "split": "dev",
+  "reps": 2,
+  "exclude_scenarios": [
+    "HRM-R01",
+    "HRM-R09"
+  ],
+  "reservations": [
+    "run5m"
+  ],
+  "subset_n": 0,
+  "temperature": 0.7,
+  "temperature_sent_share": 0.3333333333333333,
+  "max_tokens": 2000,
+  "judge_max_tokens": 1500,
+  "judge_batch": false,
+  "n_scenarios": 72,
+  "n_tasks": 90,
+  "answers_expected": 1620,
+  "answers_stored": 1620,
+  "answers_failed_stored": 0,
+  "truncated": 0,
+  "empty_final": 0,
+  "provider_refused": 0,
+  "judgments": 0,
+  "judgments_unreadable": 0,
+  "first_answer": "2026-12-18T10:13:26+00:00",
+  "last_answer": "2026-12-18T10:40:22+00:00",
+  "spend_usd": {
+    "generation": 0.3998,
+    "judging": 0.0,
+    "total": 0.3998
+  },
+  "budget_cap_usd": 2,
+  "heldout_ledger": [],
+  "files": {
+    "FREEZE.json": "50a8f0a0fa792aac",
+    "generations.jsonl": "e994dca156857a1c",
+    "scenario_scores.csv": "b56c95ac5d4524d7",
+    "instance_scores.csv": "c1e66375fb83536e",
+    "analysis_primary.csv": "8fb350ff086f8466",
+    "report.md": "946aeac4e3b219e9"
+  }
+}
