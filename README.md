@@ -178,6 +178,7 @@ configs/campaign/  one config per campaign run;  campaign/  the manifest and spe
 docs/campaign/     plan, OSF text, ethics and labelling, protocols, datasheet, REFORMS mapping
 tests/             63 unit and integration tests
 results/           one folder per run (committed, except self-tests and quick checks)
+SHA256SUMS.txt     SHA-256 of every tracked file (check with: sha256sum -c SHA256SUMS.txt)
 tools/             scenario builders, record_run.py, power_check.py, live-judging and batch helpers, R cross-check
 ```
 
