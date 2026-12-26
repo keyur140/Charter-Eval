@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0072B2,50:6C5CE7,100:00B894&height=150&section=header&text=charter-eval&fontColor=ffffff&fontSize=44&desc=Does%20giving%20an%20AI%20an%20ethical%20charter%20change%20how%20it%20behaves%3F&descSize=15&descAlignY=72" alt="charter-eval" width="100%"/>
+  <img src="https://raw.githubusercontent.com/keyur140/keyur140/main/assets/kp26-banner.png" alt="KP26 Research Lab — Keyur Patel" width="720"></p> <p align="center"><img src="https://capsule-render.vercel.app/api?type=waving&color=0:0072B2,50:6C5CE7,100:00B894&height=150&section=header&text=charter-eval&fontColor=ffffff&fontSize=44&desc=Does%20giving%20an%20AI%20an%20ethical%20charter%20change%20how%20it%20behaves%3F&descSize=15&descAlignY=72" alt="charter-eval" width="100%"/>
 </p>
 
 # charter-eval
